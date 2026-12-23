@@ -1,0 +1,23 @@
+{
+  "verified_cases": [
+    "three real fixed raw specimens accepted independently",
+    "magic rejected",
+    "kernel size rejected",
+    "header size rejected",
+    "reserved rejected",
+    "version rejected",
+    "cmdline rejected",
+    "signature size rejected",
+    "header padding rejected",
+    "Image byte rejected",
+    "ramdisk byte rejected",
+    "ramdisk padding rejected",
+    "trailing byte rejected",
+    "truncation rejected",
+    "split role mismatch rejected"
+  ],
+  "count": 15,
+  "real_fixture_bytes_mutated_in_memory_only": true,
+  "original_files_modified": false,
+  "device_access": false
+}

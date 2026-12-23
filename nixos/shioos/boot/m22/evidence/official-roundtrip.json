@@ -1,0 +1,92 @@
+{
+  "schema": "shioos.public-interchange-v4.v1",
+  "official": {
+    "repository": "https://android.googlesource.com/platform/system/tools/mkbootimg",
+    "tag": "android-16.0.0_r4",
+    "tag_object": "01248ead4ae814bea0e2d0747c0f2ff7de06bb29",
+    "commit": "954bc3ead5e679005fddf3484d247f2557b3c2c9",
+    "files": {
+      "mkbootimg.py": {
+        "git_blob": "ec2958179691a434df917cd1b6f196edaa80e31d",
+        "sha256": "37d84b3d162e0bc62e36c1f4e1c63c85ea0caa9f29be023eb2f8efe006ad948c"
+      },
+      "unpack_bootimg.py": {
+        "git_blob": "2578fce3db7dc278a52ff81de5b8cb40f1e4f74c",
+        "sha256": "06b54dd9a07c5281778e29e234e76f6e3faee8bf0c904a5ef88fdee30eeed12e"
+      },
+      "gki/generate_gki_certificate.py": {
+        "git_blob": "739c61b04a9dbd95cafa5196533e3a472c31f2d9",
+        "sha256": "1bb1feec68a13da18d581aa2c631798f86f6bc10b55d587b2dd31446a0f8a203"
+      },
+      "include/bootimg/bootimg.h": {
+        "git_blob": "67ae349583e66424e5af0a3b7a386b42b6c958e0",
+        "sha256": "9adba595989e15b3343969cdc508df666e0c05d3b8a38aa362bd9945302c814e"
+      }
+    }
+  },
+  "inputs": {
+    "Image": {
+      "bytes": 24343040,
+      "sha256": "908c7685cd500997293eb199104ae9091a9ec19c3a0a2523ff7f82b7da638bcc"
+    },
+    "firstlight-initramfs.cpio": {
+      "bytes": 2048,
+      "sha256": "9abe0a61055e7619a8fa267adb1cba5379ab53f2e6b78d462f43cebbbaa8df87"
+    },
+    "base-dtb-separate": {
+      "bytes": 118518,
+      "sha256": "2a83629b064d91b282bcf8fc582b8143200bc7a28969ab255146a4a94a2ff138"
+    }
+  },
+  "fixture_profiles": [
+    {
+      "fixture": "combined.v4.fixture",
+      "bytes": 24354816,
+      "sha256": "d5367d977c0a79940ff71991c4609831927cb2baf8e4bd18922ddace5e23d326",
+      "kernel_bytes": 24343040,
+      "kernel_offset": 4096,
+      "kernel_sha256": "908c7685cd500997293eb199104ae9091a9ec19c3a0a2523ff7f82b7da638bcc",
+      "ramdisk_bytes": 2048,
+      "ramdisk_offset": 24350720,
+      "ramdisk_sha256": "9abe0a61055e7619a8fa267adb1cba5379ab53f2e6b78d462f43cebbbaa8df87",
+      "official_roundtrip_equal": true,
+      "repeated_build_equal": true
+    },
+    {
+      "fixture": "split-kernel.v4.fixture",
+      "bytes": 24350720,
+      "sha256": "5f6ad8bfb0de6ea1fec067418ead1c849030ad8cbedb48c9461f845ecdc6e8ca",
+      "kernel_bytes": 24343040,
+      "kernel_offset": 4096,
+      "kernel_sha256": "908c7685cd500997293eb199104ae9091a9ec19c3a0a2523ff7f82b7da638bcc",
+      "ramdisk_bytes": 0,
+      "ramdisk_offset": null,
+      "ramdisk_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "official_roundtrip_equal": true,
+      "repeated_build_equal": true
+    },
+    {
+      "fixture": "split-ramdisk.v4.fixture",
+      "bytes": 8192,
+      "sha256": "05a52f2319bc29eeb814aafa74f7527757984802559cb4b145e4980fa5635810",
+      "kernel_bytes": 0,
+      "kernel_offset": null,
+      "kernel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ramdisk_bytes": 2048,
+      "ramdisk_offset": 4096,
+      "ramdisk_sha256": "9abe0a61055e7619a8fa267adb1cba5379ab53f2e6b78d462f43cebbbaa8df87",
+      "official_roundtrip_equal": true,
+      "repeated_build_equal": true
+    }
+  ],
+  "scope": {
+    "offline_format_only": true,
+    "unsigned": true,
+    "no_device": true,
+    "no_vendor_boot": true,
+    "base_dtb_separate": true,
+    "physical_device_compatibility_verified": false,
+    "stock_partition_layout_verified": false,
+    "boot_tested": false
+  }
+}

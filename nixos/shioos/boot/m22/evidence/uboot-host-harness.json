@@ -1,0 +1,54 @@
+{
+  "schema": "shioos.m22.uboot-header-host-harness.v1",
+  "upstream_commit": "e82ab63cb18f9abefde245ac9757e112749dcabf",
+  "source_sha256": "b3b92128b02941e6d83eb4fdd5d566cfa0be2f2998954f571351d42f6da09b6c",
+  "header_sha256": "7d393506f964958b27463013e8ef74d1e856a3834cf52d56f2c4b4e105340bfb",
+  "actual_native_GCC_compile_exit": 0,
+  "unchanged_functions": {
+    "android_boot_image_v3_v4_parse_hdr": "7587cc71c9fd65fbe00576c6babb8186456c5d0bd8e546311873342371e6f81f",
+    "android_boot_image_v0_v1_v2_parse_hdr": "0805875d058770e62baf35b2cb276a344da476b52fa990ee339ab500ed571b11",
+    "android_image_get_bootimg_size": "642421acfb3317157c171c13f00329964616b5ef4ac0283602156ccd75669150",
+    "android_image_get_data": "0981046e0534bacf35c5ad106404ae8fa3289d6627497ec1375aca620b4d202b",
+    "is_android_vendor_boot_image_header": "ee37e6415263c8b60ace82d912f94773d39e866208f37792d537646143e6a49b",
+    "is_android_boot_image_header": "cbb197b3a671278d9243fcb1d479cf96a090de5df7a8ee2b418f2b8e77ef8c3c"
+  },
+  "host_glue": "minimal types/compiler compatibility, ALIGN and pointer identity/no-op unmap; vendor parser stub aborts if reached; never reached; only header page used",
+  "fixtures": [
+    {
+      "role": "combined",
+      "header_version": 4,
+      "kernel_bytes": 24343040,
+      "ramdisk_bytes": 2048,
+      "kernel_file_offset": 4096,
+      "ramdisk_file_offset": 24350720,
+      "header_reported_total_bytes": 24354816,
+      "actual_fixed_fixture_bytes": 24354816,
+      "get_data_with_NULL_vendor_refused": true
+    },
+    {
+      "role": "split-kernel",
+      "header_version": 4,
+      "kernel_bytes": 24343040,
+      "ramdisk_bytes": 0,
+      "kernel_file_offset": 4096,
+      "ramdisk_file_offset": 24350720,
+      "header_reported_total_bytes": 24350720,
+      "actual_fixed_fixture_bytes": 24350720,
+      "get_data_with_NULL_vendor_refused": true
+    },
+    {
+      "role": "split-ramdisk",
+      "header_version": 4,
+      "kernel_bytes": 0,
+      "ramdisk_bytes": 2048,
+      "kernel_file_offset": 4096,
+      "ramdisk_file_offset": 4096,
+      "header_reported_total_bytes": 8192,
+      "actual_fixed_fixture_bytes": 8192,
+      "get_data_with_NULL_vendor_refused": true
+    }
+  ],
+  "vendor_boot_created_or_used": false,
+  "full_uboot_built_or_run": false,
+  "board_handoff_or_deployment_validated": false
+}

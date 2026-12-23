@@ -22,3 +22,6 @@ SHIO_TEST_ENTRY="$pkg/bin/shioctl-actions" python3 -IB nixos/shioos/actions/test
 - [系统/桌面/AI 的实际源码](nixos/shioos/) · [公开板级集成与校验](nixos/shioos/board-integration/) · [M19 存储及验证工具](nixos/shioos/tests/m19/)
 - [如何从固定的公开基线组装 M19 / 当前完整源码](docs/reproduce.md) · [版本与验收范围](docs/versions.json) · [许可和来源](LICENSE.md)
 - 不含真实用户会话、账号、真机原始备份、设备唯一标识、私有板级固件/校准或刷写工具。设备引导、恢复、显示和触控均需单独验证。公开的 Linux 板级实现来自 [ydog0654/honor-ylp-linux](https://github.com/ydog0654/honor-ylp-linux)，ShioOS 并不代表上游或荣耀。
+
+## 真机启动格式研究
+[M22 AOSP v4 离线研究工具](nixos/shioos/boot/m22/README.md)：只验证打包和解析，不是可刷镜像，也未在平板真实启动。

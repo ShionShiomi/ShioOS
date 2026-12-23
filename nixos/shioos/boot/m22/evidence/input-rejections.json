@@ -1,0 +1,10 @@
+{
+  "passed": [
+    "same-length modified ramdisk",
+    "truncated ramdisk",
+    "symlink instead of regular public input",
+    "same-length modified separate base DTB"
+  ],
+  "output_created_for_rejected_inputs": false,
+  "device_access": false
+}
