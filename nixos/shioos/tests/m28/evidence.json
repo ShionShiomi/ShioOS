@@ -1,0 +1,97 @@
+{
+  "base_diagnosis": {
+    "arm64_old_sort_first": "fixed child handshake timeout",
+    "first_failure_elapsed_ms": 1079,
+    "second_sort_rc": 0,
+    "second_success_handshake_ms": 941
+  },
+  "fix": {
+    "first_eight_mcp_call_wall_ms": [
+      [
+        0,
+        "sort-unique-lines",
+        795
+      ],
+      [
+        0,
+        "count-text",
+        937
+      ],
+      [
+        1,
+        "sort-unique-lines",
+        567
+      ],
+      [
+        1,
+        "count-text",
+        460
+      ],
+      [
+        2,
+        "sort-unique-lines",
+        542
+      ],
+      [
+        2,
+        "count-text",
+        499
+      ],
+      [
+        3,
+        "sort-unique-lines",
+        495
+      ],
+      [
+        3,
+        "count-text",
+        464
+      ]
+    ],
+    "handshake_timeout_seconds_unchanged": 1,
+    "nix_output": "/nix/store/68g78bby5y2m9agwc2rvi3j5phmqkma1-shioctl-actions-0.2.0",
+    "no_flash_image": true,
+    "observed_successful_mcp_gnu_sort_calls": 5,
+    "observed_successful_mcp_gnu_wc_calls": 5,
+    "ordinary_host_tests": 71,
+    "original_m26_disk_modified": false,
+    "package_nar_bytes": 93576,
+    "package_nar_sha256": "da50d78bbd610094d8855cfb0e7f0873f5f3037102cf17795767c163f98cdc07",
+    "processes_py_sha256_in_guest": "03c9b3899a445d4a3b500b57a552c0fa59d9cab3a8e23dae6ab2b5f106f39f2c",
+    "recipe_timeout_seconds_unchanged": 2,
+    "same_boot_tested_on_honor": false,
+    "source": {
+      "board_boot": false,
+      "graphical_session_tested": false,
+      "poweroff": true,
+      "probe": {
+        "architecture": "aarch64",
+        "caps": 0,
+        "counts": {
+          "bytes": 22,
+          "newline_count": 3,
+          "word_count": 4
+        },
+        "default_grant": false,
+        "files_seen": 2,
+        "overwrite_denied": true,
+        "path_escape_denied": true,
+        "read_denied_write": true,
+        "retained_denial": true,
+        "sort": "apple green\npear\n",
+        "uid": 1000,
+        "watcher_revision_changed": true
+      },
+      "qemu_only": true,
+      "root_sha256": "bd109962c9414b141e9cbf3739cd73aaf01fe752e5653c771d2079ee156a023b",
+      "stage2": true
+    },
+    "watch_start_revision_and_stop_verified": true
+  },
+  "limitations": [
+    "Generic ARM64 TCG only; one complete accepted run; not a real-time guarantee.",
+    "Final Nix package was loaded from a read-only sidecar on the registered M26 ARM64 root. A new integrated disk is required to ship it by default.",
+    "The intermediate parent-import-only attempt was not sufficient on the ARM64 guest; the final candidate is the NAR hash above.",
+    "No graphical compositor or real device test."
+  ]
+}

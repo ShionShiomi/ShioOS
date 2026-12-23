@@ -6,18 +6,12 @@ Caller data is never an argument, program path, environment or process identity.
 This is a narrow local action component, not a shell or a sandbox for arbitrary
 executables. The packager must use audited, non-forking single-process programs.
 """
-import ctypes
+from _ctypes import dlopen, dlsym, call_function
 import os
-import re
 import resource
-import selectors
-import signal
+from _signal import SIGKILL
 import stat
-import subprocess
 import sys
-import threading
-import time
-from pathlib import Path
 from types import MappingProxyType
 
 MAX_INPUT_BYTES=16384
@@ -29,12 +23,29 @@ MAX_CONFIG_IDS=16
 MAX_ARGS=12
 MAX_ARG_BYTES=2048
 ENV=MappingProxyType({"LANG":"C","LC_ALL":"C","TZ":"UTC","PATH":"/nonexistent","HOME":"/nonexistent"})
-IDENT=re.compile(r"^[a-z][a-z0-9_-]{0,31}$")
-HELPER=str(Path(__file__).resolve())
+# A fresh isolated Python interpreter runs child_main on each fixed exec.
+# Keep scheduler/config-only imports out of its one-second startup budget.
+if __name__ != "__main__":
+    import re
+    import selectors
+    import subprocess
+    import threading
+    import time
+    from pathlib import Path
+    IDENT=re.compile(r"^[a-z][a-z0-9_-]{0,31}$")
+    HELPER=os.path.realpath(__file__)
 UNSUPPORTED_EXEC={"sh","bash","dash","ash","zsh","fish","ksh","csh","tcsh","busybox","sudo","su","doas","pkexec","env","xargs","systemctl","nsenter","unshare"}
 
 class ProcessError(ValueError):
     pass
+
+class SpawnFailure(ProcessError):
+    """Fixed non-sensitive, driver-observed phase only."""
+    def __init__(self, phase):
+        if phase not in {"handshake_timeout","child_setup_failed"}:
+            raise ValueError("invalid phase")
+        self.phase=phase
+        super().__init__(phase)
 
 def need(ok,msg):
     if not ok: raise ProcessError(msg)
@@ -43,7 +54,9 @@ def ordinary_uid():
     # Linux only. Fail closed if cap metadata unavailable.
     try:
         status={}
-        for line in Path("/proc/self/status").read_text().splitlines():
+        with open("/proc/self/status", encoding="ascii", errors="replace") as stream:
+            lines=stream.readlines()
+        for line in lines:
             key, sep, value=line.partition(":")
             if sep and key in {"Uid","CapEff","CapPrm","CapInh","CapAmb"}:
                 status[key]=value.strip()
@@ -55,17 +68,16 @@ def ordinary_uid():
 
 def executable(path):
     need(isinstance(path,str) and os.path.isabs(path),"nonabsolute executable")
-    p=Path(path)
-    need(str(p)==path and ".." not in p.parts,"noncanonical configured path")
+    need(os.path.normpath(path)==path and ".." not in path.split("/"),"noncanonical configured path")
     try:
-        r=p.resolve(strict=True); mode=r.stat().st_mode
+        r=os.path.realpath(path,strict=True); mode=os.stat(r).st_mode
     except OSError:
         raise ProcessError("fixed executable unavailable") from None
     need(stat.S_ISREG(mode) and not mode & (stat.S_ISUID|stat.S_ISGID|0o022) and os.access(r,os.X_OK),
          "fixed executable not suitable")
-    need(p.name.lower() not in UNSUPPORTED_EXEC and r.name.lower() not in UNSUPPORTED_EXEC,
+    need(os.path.basename(path).lower() not in UNSUPPORTED_EXEC and os.path.basename(r).lower() not in UNSUPPORTED_EXEC,
          "shell/launcher executable rejected")
-    return str(r)
+    return r
 
 def frozen_config(v):
     need(type(v) is dict and len(v)<=MAX_CONFIG_IDS,"invalid trusted recipe/app configuration")
@@ -104,10 +116,13 @@ def child_main(mode,parent,ready,argv):
         need(os.getppid()==parent,"owner process vanished")
         # Preserve session scope even if owner disappears without close().
         # Linux PR_SET_PDEATHSIG, PR_SET_NO_NEW_PRIVS are reductions only.
-        lib=ctypes.CDLL(None,use_errno=True)
-        need(lib.prctl(1,signal.SIGKILL,0,0,0)==0,"parent death guard unavailable")
+        # The pinned CPython runtime ships these same C-level FFI functions.
+        # Fixed libc symbol, five constant integer arguments, no user input.
+        # Avoid high-level ctypes and its sysconfig import per cold child.
+        prctl=dlsym(dlopen(None),"prctl")
+        need(call_function(prctl,(1,SIGKILL,0,0,0))==0,"parent death guard unavailable")
         need(os.getppid()==parent,"owner process vanished")
-        need(lib.prctl(38,1,0,0,0)==0,"no-new-privileges unavailable")
+        need(call_function(prctl,(38,1,0,0,0))==0,"no-new-privileges unavailable")
         limit(resource.RLIMIT_CORE,0)
         limit(resource.RLIMIT_NOFILE,32)
         limit(resource.RLIMIT_FSIZE,65536)
@@ -171,8 +186,8 @@ class Processes:
         try:
             with selectors.DefaultSelector() as sel:
                 sel.register(r,selectors.EVENT_READ)
-                need(sel.select(MAX_SPAWN_SECONDS),"fixed child handshake timeout")
-                need(os.read(r,1)==b"","fixed child setup failed")
+                if not sel.select(MAX_SPAWN_SECONDS):raise SpawnFailure("handshake_timeout")
+                if os.read(r,1)!=b"":raise SpawnFailure("child_setup_failed")
             return child
         except BaseException:
             stop_owned(child)
@@ -193,8 +208,9 @@ class Processes:
             if len(data)>MAX_INPUT_BYTES:return self._reject(kind,"input_limit")
             if "\0" in text:return self._reject(kind,"invalid_text")
             try:child=self._spawn(self._recipes[recipe_id],"recipe")
-            except (OSError,ValueError,subprocess.SubprocessError):
-                return self._result(recipe_id,kind,"failed",False,error="spawn_failed")
+            except (OSError,ValueError,subprocess.SubprocessError) as exc:
+                phase=exc.phase if isinstance(exc,SpawnFailure) else "parent_setup_failed"
+                return self._result(recipe_id,kind,"failed",False,error="spawn_failed",spawn_stage=phase)
             return self._collect(child,recipe_id,data)
     def _collect(self,child,name,data):
         state="failed";rc=None; out={"stdout":bytearray(),"stderr":bytearray()}
@@ -264,8 +280,9 @@ class Processes:
             if child:return self._result(app_id,kind,"running",True,already_running=True)
             if len(self._children)>=MAX_CHILDREN:return self._result(app_id,kind,"rejected",False,error="app_limit")
             try:child=self._spawn(self._apps[app_id],"app")
-            except (OSError,ValueError,subprocess.SubprocessError):
-                return self._result(app_id,kind,"failed",False,error="spawn_failed")
+            except (OSError,ValueError,subprocess.SubprocessError) as exc:
+                phase=exc.phase if isinstance(exc,SpawnFailure) else "parent_setup_failed"
+                return self._result(app_id,kind,"failed",False,error="spawn_failed",spawn_stage=phase)
             # Observe a brief stable live period after the helper's exec handshake.
             try:rc=child.wait(timeout=0.06)
             except subprocess.TimeoutExpired:

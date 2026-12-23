@@ -44,6 +44,39 @@ class Tests(unittest.TestCase):
         with self.assertRaises(m.ProcessError):m.Processes({"bad":("/bin/sh","-c","oops")},{})
         with self.assertRaises(m.ProcessError):m.Processes({"bad":("wc","-l")},{})
         with self.assertRaises(m.ProcessError):m.Processes({"bad":["/usr/bin/wc","-l"]},{})
+    def test_parent_death_signal_set_across_exec(self):
+        with m.Processes({"inspect":fixture("pdeath")}, {}) as q:
+            r=q.run("inspect","")
+            self.assertTrue(r["ok"])
+            self.assertEqual(r["stdout"].strip(),str(int(__import__("signal").SIGKILL)))
+
+    def test_fast_helper_preserves_path_checks(self):
+        for path in ("/usr//bin/sort","/usr/bin/./sort","/usr/bin/../bin/sort","/usr/bin/sort/"):
+            with self.subTest(path=path), self.assertRaises(m.ProcessError):
+                m.executable(path)
+        for name, mode in (("writable",0o722),("setuid",0o4700),("setgid",0o2700),("not-executable",0o600)):
+            f=self.path/name;f.touch(mode=0o600);f.chmod(mode)
+            with self.subTest(name=name), self.assertRaises(m.ProcessError):
+                m.executable(str(f))
+
+    def test_helper_omits_parent_only_modules(self):
+        import subprocess
+        opt=subprocess.run([sys.executable,"-I","-S","-X","importtime",str(p/"processes.py")],
+                           capture_output=True, text=True, timeout=5)
+        self.assertEqual(opt.returncode,2)  # unsupported empty command; inspect imports only
+        imported={line.rsplit("|",1)[-1].strip() for line in opt.stderr.splitlines() if line.startswith("import time:")}
+        self.assertTrue({"_ctypes","resource"} <= imported)
+        self.assertFalse({"ctypes","subprocess","pathlib","selectors","sysconfig"} & imported)
+
+    def test_safe_spawn_phase_classification(self):
+        for exc,stage in ((m.SpawnFailure("handshake_timeout"),"handshake_timeout"),
+                          (m.SpawnFailure("child_setup_failed"),"child_setup_failed"),
+                          (OSError("PRIVATE-VALUE"),"parent_setup_failed")):
+            with self.subTest(stage=stage), patch.object(self.m,"_spawn",side_effect=exc):
+                for result in (self.m.run("count","PRIVATE-TEXT"),self.m.app("sample","start")):
+                    self.assertEqual((result["error"],result["spawn_stage"]),("spawn_failed",stage))
+                    self.assertNotIn("PRIVATE-",str(result))
+
     def test_fixed_symlink_preserves_multicall_basename(self):
         # Use the real ELF interpreter's original invocation argv. A shebang
         # script is not suitable here because Linux rewrites its interpreter

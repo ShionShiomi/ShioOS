@@ -20,6 +20,12 @@ elif mode=="flood-stderr":
     sys.stderr.buffer.write(b"B"*140000);sys.stderr.buffer.flush()
 elif mode=="fail":
     print("fixture failure",file=sys.stderr);sys.exit(7)
+elif mode=="pdeath":
+    # Observe the actual kernel attribute after guarded exec, not a mock.
+    import ctypes
+    signum=ctypes.c_int(0)
+    assert ctypes.CDLL(None).prctl(2,ctypes.byref(signum),0,0,0)==0
+    print(signum.value)
 elif mode=="caps":
     with open("/proc/self/status",encoding="ascii") as f:
         values={line.split(":",1)[0]:line.split(":",1)[1].strip() for line in f if ":" in line and line.split(":",1)[0] in ("NoNewPrivs","CapEff")}
