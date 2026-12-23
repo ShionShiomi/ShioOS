@@ -1,0 +1,48 @@
+{
+  "schema": "shioos.m23.explicit-split-readback.v1",
+  "upstream_commit": "e82ab63cb18f9abefde245ac9757e112749dcabf",
+  "actual_native_GCC_compile_exit": 0,
+  "actual_original_functions_sha256": {
+    "android_boot_image_v3_v4_parse_hdr": "7587cc71c9fd65fbe00576c6babb8186456c5d0bd8e546311873342371e6f81f",
+    "android_vendor_boot_image_v3_v4_parse_hdr": "5f41a808506ae58a4897363306547c68c3ad983b2b7f22c5f41d92d334712ef5",
+    "android_boot_image_v0_v1_v2_parse_hdr": "0805875d058770e62baf35b2cb276a344da476b52fa990ee339ab500ed571b11",
+    "android_image_get_bootimg_size": "642421acfb3317157c171c13f00329964616b5ef4ac0283602156ccd75669150",
+    "android_image_get_vendor_bootimg_size": "ecec0b98f06c50a19a8ff41a001732919c0c59336685c19a0ef6e6416fac7adf",
+    "android_image_get_data": "0981046e0534bacf35c5ad106404ae8fa3289d6627497ec1375aca620b4d202b",
+    "is_android_vendor_boot_image_header": "ee37e6415263c8b60ace82d912f94773d39e866208f37792d537646143e6a49b",
+    "is_android_boot_image_header": "cbb197b3a671278d9243fcb1d479cf96a090de5df7a8ee2b418f2b8e77ef8c3c",
+    "android_boot_append_bootconfig": "f06275925edddaf4664a16cc805f58fd2aca09146ae08085dc271d773b6e5a36"
+  },
+  "previous_two_pair_evidence_sha256": "74e46ea961f14412db7c764e5cd4c162900d84b196615dd131c43dde5062e2a2",
+  "separate_kernel_fixture_exact_Image_sha256": "908c7685cd500997293eb199104ae9091a9ec19c3a0a2523ff7f82b7da638bcc",
+  "previous_separate_kernel_parser_report_kernel_bytes": 24343040,
+  "distinct_host_selection_only": "select independent split-ramdisk fixture as first parser argument; no original board selector/command invoked",
+  "combined_header_parser": {
+    "kernel_bytes": 24343040,
+    "generic_ramdisk_bytes": 2048,
+    "vendor_ramdisk_bytes": 512,
+    "copy_bytes": 2560
+  },
+  "explicit_split_ramdisk_header_parser": {
+    "kernel_bytes": 0,
+    "generic_ramdisk_bytes": 2048,
+    "vendor_ramdisk_bytes": 512,
+    "copy_bytes": 2560
+  },
+  "both_actual_local_heap_copies_byte_identical": true,
+  "both_exact_marker_then_generic": true,
+  "actual_copy_digest_by_verified_equality": "edbc8fbe445da9501332030de6af4234407ee8b465ed92007c85111a075dad97",
+  "copied_fragment_member_names": [
+    "shio-vendor-specimen.txt",
+    "init",
+    "dev",
+    "dev/console"
+  ],
+  "init_entry_count": 1,
+  "three_files_not_automatically_consumed_by_two_argument_API": true,
+  "independent_init_boot_path_on_actual_board_not_verified": true,
+  "local_copy_not_exported": true,
+  "full_uboot_built_or_run": false,
+  "device_contact": false,
+  "deployment_authorized": false
+}

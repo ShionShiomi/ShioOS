@@ -1,0 +1,113 @@
+{
+  "schema": "shioos.vendor-companion-format.v1",
+  "official": {
+    "repository": "https://android.googlesource.com/platform/system/tools/mkbootimg",
+    "tag": "android-16.0.0_r4",
+    "tag_object": "01248ead4ae814bea0e2d0747c0f2ff7de06bb29",
+    "commit": "954bc3ead5e679005fddf3484d247f2557b3c2c9",
+    "files": {
+      "mkbootimg.py": {
+        "git_blob": "ec2958179691a434df917cd1b6f196edaa80e31d",
+        "sha256": "37d84b3d162e0bc62e36c1f4e1c63c85ea0caa9f29be023eb2f8efe006ad948c"
+      },
+      "unpack_bootimg.py": {
+        "git_blob": "2578fce3db7dc278a52ff81de5b8cb40f1e4f74c",
+        "sha256": "06b54dd9a07c5281778e29e234e76f6e3faee8bf0c904a5ef88fdee30eeed12e"
+      },
+      "gki/generate_gki_certificate.py": {
+        "git_blob": "739c61b04a9dbd95cafa5196533e3a472c31f2d9",
+        "sha256": "1bb1feec68a13da18d581aa2c631798f86f6bc10b55d587b2dd31446a0f8a203"
+      },
+      "include/bootimg/bootimg.h": {
+        "git_blob": "67ae349583e66424e5af0a3b7a386b42b6c958e0",
+        "sha256": "9adba595989e15b3343969cdc508df666e0c05d3b8a38aa362bd9945302c814e"
+      }
+    }
+  },
+  "vendor": {
+    "magic": "VNDRBOOT",
+    "header_version": 4,
+    "header_bytes": 2128,
+    "page_bytes": 4096,
+    "bytes": 131072,
+    "sha256": "f1a74913be59b00c7ab0963978f5a1d3a81c77906211c1fc7e399694199d720b",
+    "vendor_ramdisk": {
+      "offset": 4096,
+      "bytes": 512,
+      "sha256": "b6bf4ae0ee8df022035c417009a9352ccd5cf979d1578edf0ad8e415bbee72a1",
+      "entries": [
+        {
+          "name": "shio-vendor-specimen.txt",
+          "mode": "0o100444",
+          "bytes": 38
+        },
+        {
+          "name": "TRAILER!!!",
+          "mode": "0o0",
+          "bytes": 0
+        }
+      ]
+    },
+    "dtb": {
+      "offset": 8192,
+      "bytes": 118518,
+      "sha256": "2a83629b064d91b282bcf8fc582b8143200bc7a28969ab255146a4a94a2ff138"
+    },
+    "table": {
+      "offset": 126976,
+      "bytes": 108,
+      "entry_bytes": 108,
+      "entries": 1,
+      "ramdisk_relative_offset": 0,
+      "type": "PLATFORM",
+      "name": "shio-specimen",
+      "board_id_all_zero": true
+    },
+    "load_address_metadata": "zero placeholders; not a physical address claim",
+    "vendor_cmdline_empty": true,
+    "product_name_empty": true,
+    "bootconfig_bytes": 0,
+    "bootconfig_offset": null,
+    "padding_zero": true,
+    "trailing_bytes": 0
+  },
+  "official_roundtrip_equal": true,
+  "repeated_build_equal": true,
+  "m22_exact_fixture_roles": {
+    "combined.v4.fixture": {
+      "sha256": "d5367d977c0a79940ff71991c4609831927cb2baf8e4bd18922ddace5e23d326",
+      "kernel_bytes": 24343040,
+      "generic_ramdisk_bytes": 2048,
+      "generic_ramdisk_has_minimal_init_when_present": true,
+      "role_layout_verified": true
+    },
+    "split-kernel.v4.fixture": {
+      "sha256": "5f6ad8bfb0de6ea1fec067418ead1c849030ad8cbedb48c9461f845ecdc6e8ca",
+      "kernel_bytes": 24343040,
+      "generic_ramdisk_bytes": 0,
+      "generic_ramdisk_has_minimal_init_when_present": false,
+      "role_layout_verified": true
+    },
+    "split-ramdisk.v4.fixture": {
+      "sha256": "05a52f2319bc29eeb814aafa74f7527757984802559cb4b145e4980fa5635810",
+      "kernel_bytes": 0,
+      "generic_ramdisk_bytes": 2048,
+      "generic_ramdisk_has_minimal_init_when_present": true,
+      "role_layout_verified": true
+    }
+  },
+  "profiles": {
+    "combined": "generic kernel + generic CPIO remain together; companion has marker only",
+    "split": "generic kernel-only plus distinct generic ramdisk-only; companion has marker only"
+  },
+  "scope": {
+    "offline_format_only": true,
+    "no_device": true,
+    "no_emulation": true,
+    "not_signed": true,
+    "no_oem_data": true,
+    "physical_compatibility_verified": false,
+    "stock_partition_layout_verified": false,
+    "boot_tested": false
+  }
+}

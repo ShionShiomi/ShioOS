@@ -1,0 +1,26 @@
+{
+  "positive": "exact public companion + three fixed M22 roles",
+  "negative_cases_passed": [
+    "magic changed",
+    "header version changed",
+    "placeholder load-address changed",
+    "vendor command metadata changed",
+    "bootconfig declaration changed",
+    "fragment data changed",
+    "fragment padding changed",
+    "embedded DTB changed",
+    "table relative offset changed",
+    "table type changed",
+    "table name changed",
+    "board_id changed",
+    "table padding changed",
+    "truncated archive",
+    "appended byte",
+    "fragment pathname altered",
+    "fragment file mode altered",
+    "fragment trailing nonzero",
+    "actual builder refuses altered public DTB before output"
+  ],
+  "negative_count": 19,
+  "device_access": false
+}

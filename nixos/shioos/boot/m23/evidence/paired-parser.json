@@ -1,0 +1,108 @@
+{
+  "schema": "shioos.m23.uboot-paired-host-harness.v1",
+  "upstream_commit": "e82ab63cb18f9abefde245ac9757e112749dcabf",
+  "source_sha256": "b3b92128b02941e6d83eb4fdd5d566cfa0be2f2998954f571351d42f6da09b6c",
+  "header_sha256": "7d393506f964958b27463013e8ef74d1e856a3834cf52d56f2c4b4e105340bfb",
+  "actual_native_GCC_compile_exit": 0,
+  "unchanged_functions": {
+    "android_boot_image_v3_v4_parse_hdr": "7587cc71c9fd65fbe00576c6babb8186456c5d0bd8e546311873342371e6f81f",
+    "android_vendor_boot_image_v3_v4_parse_hdr": "5f41a808506ae58a4897363306547c68c3ad983b2b7f22c5f41d92d334712ef5",
+    "android_boot_image_v0_v1_v2_parse_hdr": "0805875d058770e62baf35b2cb276a344da476b52fa990ee339ab500ed571b11",
+    "android_image_get_bootimg_size": "642421acfb3317157c171c13f00329964616b5ef4ac0283602156ccd75669150",
+    "android_image_get_vendor_bootimg_size": "ecec0b98f06c50a19a8ff41a001732919c0c59336685c19a0ef6e6416fac7adf",
+    "android_image_get_data": "0981046e0534bacf35c5ad106404ae8fa3289d6627497ec1375aca620b4d202b",
+    "is_android_vendor_boot_image_header": "ee37e6415263c8b60ace82d912f94773d39e866208f37792d537646143e6a49b",
+    "is_android_boot_image_header": "cbb197b3a671278d9243fcb1d479cf96a090de5df7a8ee2b418f2b8e77ef8c3c",
+    "android_boot_append_bootconfig": "f06275925edddaf4664a16cc805f58fd2aca09146ae08085dc271d773b6e5a36"
+  },
+  "host_glue": "bounded host pointer mapping and minimal types/ALIGN; no-op checked unmap; two bootconfig write helpers abort if called and were never called because bootconfig absent",
+  "vendor_fixture_sha256": "f1a74913be59b00c7ab0963978f5a1d3a81c77906211c1fc7e399694199d720b",
+  "vendor_header_readonly_validation": {
+    "header_version": 4,
+    "page_size": 4096,
+    "header_bytes": 2128,
+    "vendor_fragment_file_offset": 4096,
+    "vendor_fragment_bytes": 512,
+    "dtb_file_offset": 8192,
+    "dtb_bytes": 118518,
+    "dtb_sha256": "2a83629b064d91b282bcf8fc582b8143200bc7a28969ab255146a4a94a2ff138",
+    "table_file_offset": 126976,
+    "table_bytes": 108,
+    "bootconfig_size": 0,
+    "exact_total_bytes": 131072,
+    "padding_all_zero": true
+  },
+  "marker_newc_names": [
+    "shio-vendor-specimen.txt"
+  ],
+  "generic_newc_names": [
+    "init",
+    "dev",
+    "dev/console"
+  ],
+  "pairs": [
+    {
+      "role": "combined",
+      "original_get_data_positive": true,
+      "kernel_bytes": 24343040,
+      "generic_ramdisk_bytes": 2048,
+      "vendor_ramdisk_bytes": 512,
+      "combined_ramdisk_declared_bytes": 2560,
+      "generic_ramdisk_file_offset": 24350720,
+      "vendor_ramdisk_file_offset": 4096,
+      "public_dtb_file_offset": 8192,
+      "public_dtb_bytes": 118518,
+      "public_dtb_bytes_equal_reference": true,
+      "public_dtb_sha256": "2a83629b064d91b282bcf8fc582b8143200bc7a28969ab255146a4a94a2ff138",
+      "boot_size_query_bytes": 24354816,
+      "vendor_size_query_bytes": 131072,
+      "local_heap_copy_equal_vendor_then_generic": true,
+      "local_heap_copy_expected_sha256": "edbc8fbe445da9501332030de6af4234407ee8b465ed92007c85111a075dad97",
+      "local_heap_copy_bytes": 2560,
+      "newc_member_names_in_copied_fragments": [
+        "shio-vendor-specimen.txt",
+        "init",
+        "dev",
+        "dev/console"
+      ],
+      "init_entry_count_in_copied_fragments": 1,
+      "missing_vendor_refused": true,
+      "wrong_vendor_magic_refused": true,
+      "payload_only_corruption_accepted_by_header_parser_but_rejected_by_exact_payload_check": true
+    },
+    {
+      "role": "split-kernel",
+      "original_get_data_positive": true,
+      "kernel_bytes": 24343040,
+      "generic_ramdisk_bytes": 0,
+      "vendor_ramdisk_bytes": 512,
+      "combined_ramdisk_declared_bytes": 512,
+      "generic_ramdisk_file_offset": 24350720,
+      "vendor_ramdisk_file_offset": 4096,
+      "public_dtb_file_offset": 8192,
+      "public_dtb_bytes": 118518,
+      "public_dtb_bytes_equal_reference": true,
+      "public_dtb_sha256": "2a83629b064d91b282bcf8fc582b8143200bc7a28969ab255146a4a94a2ff138",
+      "boot_size_query_bytes": 24350720,
+      "vendor_size_query_bytes": 131072,
+      "local_heap_copy_equal_vendor_then_generic": true,
+      "local_heap_copy_expected_sha256": "b6bf4ae0ee8df022035c417009a9352ccd5cf979d1578edf0ad8e415bbee72a1",
+      "local_heap_copy_bytes": 512,
+      "newc_member_names_in_copied_fragments": [
+        "shio-vendor-specimen.txt"
+      ],
+      "init_entry_count_in_copied_fragments": 0,
+      "missing_vendor_refused": true,
+      "wrong_vendor_magic_refused": true,
+      "payload_only_corruption_accepted_by_header_parser_but_rejected_by_exact_payload_check": true
+    }
+  ],
+  "separate_split_ramdisk_fixture_exact_readonly_check": true,
+  "split_ramdisk_not_passed_to_2_argument_api": true,
+  "split_ramdisk_merged": false,
+  "full_uboot_built_or_run": false,
+  "device_contact": false,
+  "matched_vendor_or_board_handoff_verified": false,
+  "local_copy_not_exported": true,
+  "deployment_authorized": false
+}
