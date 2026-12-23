@@ -1,0 +1,1 @@
+Verified U-Boot sources and YLP-W00 defconfig

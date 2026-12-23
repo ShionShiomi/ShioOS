@@ -1,0 +1,16 @@
+{
+  "exact_frozen_ELF_verified": true,
+  "machine": "AArch64",
+  "elf_type": "ET_DYN",
+  "file_bytes": 1095280,
+  "file_sha256": "c54bc26f86771e0bb378ba590795be03031582b812e39c45247a288b4c78aa66",
+  "load_count": 1,
+  "load_bytes": 549528,
+  "load_sha256": "f1a8d4caede41d9b540a1da107d33186deae4feeacb6af213323106d0a23d875",
+  "allocated_sections": 9,
+  "debug_sections": 0,
+  "known_build_path_markers_absent": true,
+  "target_executed": false,
+  "device_contact": false,
+  "physical_placement_verified": false
+}

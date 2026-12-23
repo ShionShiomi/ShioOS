@@ -1,0 +1,231 @@
+{
+  "schema": "shioos.public-uboot-board-build.v1",
+  "port": "911e9d3f1aacd0346c3b9f434fb3d64266c3364e",
+  "official_uboot": "e82ab63cb18f9abefde245ac9757e112749dcabf",
+  "public_nixpkgs": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+  "public_nar_sha256": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+  "compiler": "aarch64-unknown-linux-musl-gcc 16.2.0",
+  "linker": "GNU ld 2.46",
+  "llvm": "21.1.8",
+  "exact_upstream_shell_used": true,
+  "original_prepare_test_build_entrypoints_used": true,
+  "prepared_source_sha256_entries": 69,
+  "host_fs_devread_test": "PASS contents, sub-block error, three transfer errors and retry",
+  "resolved_config_sha256": "9a21a133a5968748c6df8a3beae0f7cc163d872d5d37e2054ef3fcbd235e72e7",
+  "resolved_config_matches_public_reference": true,
+  "original": {
+    "bytes": 4803456,
+    "sha256": "826639767dbc4b08120e8a415e0d10a13e6c487823b74bf2bad5b140285dd99f",
+    "elf_type": "ET_DYN",
+    "class": "ELF64",
+    "machine": "AArch64",
+    "little_endian": true,
+    "entry_point": 0,
+    "debug_sections": 7,
+    "programs": [
+      {
+        "type": 1,
+        "flags": 7,
+        "offset": 4096,
+        "file_bytes": 549528,
+        "memory_bytes": 549528,
+        "alignment": 4096,
+        "sha256": "f1a8d4caede41d9b540a1da107d33186deae4feeacb6af213323106d0a23d875"
+      },
+      {
+        "type": 1685382481,
+        "flags": 6,
+        "offset": 0,
+        "file_bytes": 0,
+        "memory_bytes": 0,
+        "alignment": 16,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "allocated": {
+      ".text": {
+        "type": 1,
+        "flags": 6,
+        "address": 0,
+        "bytes": 376,
+        "content": "11426476da7e708b77186ad97fc534dbc9dfbed2d51b01d3abb128c49e3e51ca"
+      },
+      ".text_rest": {
+        "type": 1,
+        "flags": 6,
+        "address": 4096,
+        "bytes": 253952,
+        "content": "653ba001525eab2f1c7d6f12718b50a58b5e9959178d06b8485990475a97277f"
+      },
+      ".rodata": {
+        "type": 1,
+        "flags": 2,
+        "address": 258048,
+        "bytes": 78046,
+        "content": "518d18c6fe797de8c22b3e2be04cfd0dab27b0d8a59329005e8b8f71de73726b"
+      },
+      ".hash": {
+        "type": 5,
+        "flags": 2,
+        "address": 336096,
+        "bytes": 24,
+        "content": "5d96257f8e0b68d86b0da0d3c89dc1305f253fc9666dd7aae8e9175e255ad28c"
+      },
+      "__u_boot_list": {
+        "type": 1,
+        "flags": 3,
+        "address": 336120,
+        "bytes": 12040,
+        "content": "26c3bdee535a92f69fc549ae04234fac1b3c43a5ad15a0e12c9d695e2445e3c3"
+      },
+      ".data": {
+        "type": 1,
+        "flags": 3,
+        "address": 348160,
+        "bytes": 119084,
+        "content": "367575119392488b83600922d995796e30d5893576509ef30370cc2479cf73b2"
+      },
+      ".got": {
+        "type": 1,
+        "flags": 3,
+        "address": 467248,
+        "bytes": 8,
+        "content": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      },
+      ".got.plt": {
+        "type": 1,
+        "flags": 3,
+        "address": 467256,
+        "bytes": 24,
+        "content": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+      },
+      ".rela.dyn": {
+        "type": 4,
+        "flags": 2,
+        "address": 467280,
+        "bytes": 82248,
+        "content": "cac26f1c1b6f786763234a8fb0ff94cae8b80a4a6cf5500e41fcc9449246226d"
+      }
+    },
+    "private_specific_path_hits": 0,
+    "generic_sandbox_source_path_hits": 1344
+  },
+  "strip_debug_copy": {
+    "bytes": 1095280,
+    "sha256": "c54bc26f86771e0bb378ba590795be03031582b812e39c45247a288b4c78aa66",
+    "elf_type": "ET_DYN",
+    "class": "ELF64",
+    "machine": "AArch64",
+    "little_endian": true,
+    "entry_point": 0,
+    "debug_sections": 0,
+    "programs": [
+      {
+        "type": 1,
+        "flags": 7,
+        "offset": 4096,
+        "file_bytes": 549528,
+        "memory_bytes": 549528,
+        "alignment": 4096,
+        "sha256": "f1a8d4caede41d9b540a1da107d33186deae4feeacb6af213323106d0a23d875"
+      },
+      {
+        "type": 1685382481,
+        "flags": 6,
+        "offset": 0,
+        "file_bytes": 0,
+        "memory_bytes": 0,
+        "alignment": 16,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "allocated": {
+      ".text": {
+        "type": 1,
+        "flags": 6,
+        "address": 0,
+        "bytes": 376,
+        "content": "11426476da7e708b77186ad97fc534dbc9dfbed2d51b01d3abb128c49e3e51ca"
+      },
+      ".text_rest": {
+        "type": 1,
+        "flags": 6,
+        "address": 4096,
+        "bytes": 253952,
+        "content": "653ba001525eab2f1c7d6f12718b50a58b5e9959178d06b8485990475a97277f"
+      },
+      ".rodata": {
+        "type": 1,
+        "flags": 2,
+        "address": 258048,
+        "bytes": 78046,
+        "content": "518d18c6fe797de8c22b3e2be04cfd0dab27b0d8a59329005e8b8f71de73726b"
+      },
+      ".hash": {
+        "type": 5,
+        "flags": 2,
+        "address": 336096,
+        "bytes": 24,
+        "content": "5d96257f8e0b68d86b0da0d3c89dc1305f253fc9666dd7aae8e9175e255ad28c"
+      },
+      "__u_boot_list": {
+        "type": 1,
+        "flags": 3,
+        "address": 336120,
+        "bytes": 12040,
+        "content": "26c3bdee535a92f69fc549ae04234fac1b3c43a5ad15a0e12c9d695e2445e3c3"
+      },
+      ".data": {
+        "type": 1,
+        "flags": 3,
+        "address": 348160,
+        "bytes": 119084,
+        "content": "367575119392488b83600922d995796e30d5893576509ef30370cc2479cf73b2"
+      },
+      ".got": {
+        "type": 1,
+        "flags": 3,
+        "address": 467248,
+        "bytes": 8,
+        "content": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      },
+      ".got.plt": {
+        "type": 1,
+        "flags": 3,
+        "address": 467256,
+        "bytes": 24,
+        "content": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+      },
+      ".rela.dyn": {
+        "type": 4,
+        "flags": 2,
+        "address": 467280,
+        "bytes": 82248,
+        "content": "cac26f1c1b6f786763234a8fb0ff94cae8b80a4a6cf5500e41fcc9449246226d"
+      }
+    },
+    "private_specific_path_hits": 0,
+    "generic_sandbox_source_path_hits": 0
+  },
+  "strip_operation_repeated_equal": true,
+  "allocated_sections_and_program_segments_equal": true,
+  "required_linked_functions": [
+    "ylp_armd_entry",
+    "ylp_armd_main",
+    "ylp_owner",
+    "ylp_sm8850_load",
+    "ylp_qmp_calibrate",
+    "ylp_s1_attach",
+    "ylp_s1_detach",
+    "ylp_board_finish_io",
+    "ylp_find_recovery",
+    "ylp_read_volume",
+    "ext4fs_read",
+    "sha256_csum_wd",
+    "ylp_enter_linux"
+  ],
+  "undefined_symbols": 0,
+  "generated_dtb_files": [],
+  "limits": "One actual cross-compile; only debug stripping repeated. No published reference ELF hash for independent comparison; physical board control DT absent. No packaging, device, VM, or boot validation.",
+  "preexisting_readelf_warning": "GNU readelf .hash Link field zero present before and after stripping; no security hardening claim."
+}

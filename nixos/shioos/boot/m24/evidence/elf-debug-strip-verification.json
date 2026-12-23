@@ -1,0 +1,32 @@
+{
+  "schema": "shioos.m24.elf-debug-strip-verification.v1",
+  "machine": "AArch64",
+  "elf_class": 64,
+  "elf_type": "ET_DYN",
+  "original": {
+    "bytes": 4803456,
+    "sha256": "826639767dbc4b08120e8a415e0d10a13e6c487823b74bf2bad5b140285dd99f",
+    "debug_sections": [
+      ".debug_abbrev",
+      ".debug_aranges",
+      ".debug_info",
+      ".debug_line",
+      ".debug_loc",
+      ".debug_ranges",
+      ".debug_str"
+    ]
+  },
+  "stripped_copy": {
+    "bytes": 1095280,
+    "sha256": "c54bc26f86771e0bb378ba590795be03031582b812e39c45247a288b4c78aa66",
+    "debug_sections": []
+  },
+  "same_entry_flags_and_allocated_section_bytes": true,
+  "same_load_headers_and_bytes_except_synthetic_elf_section_metadata": true,
+  "actual_runtime_load_bytes_compared_directly": true,
+  "verified_load_segment_count": 1,
+  "verified_alloc_section_count": 9,
+  "target_executed": false,
+  "physical_placement_verified": false,
+  "device_contact": false
+}

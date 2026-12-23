@@ -27,3 +27,5 @@ SHIO_TEST_ENTRY="$pkg/bin/shioctl-actions" python3 -IB nixos/shioos/actions/test
 [M22 AOSP v4 离线研究工具](nixos/shioos/boot/m22/README.md)：只验证打包和解析，不是可刷镜像，也未在平板真实启动。
 
 [M23 配套 vendor_boot 离线研究](nixos/shioos/boot/m23/README.md)：官方格式与原版 U-Boot 局部解析成功，非已验证真机启动镜像。
+
+[M24 YLP-W00 U-Boot 交叉编译](nixos/shioos/boot/m24/README.md)：实际板级 ELF 已构建，但尚无对应控制 DTB，未部署。

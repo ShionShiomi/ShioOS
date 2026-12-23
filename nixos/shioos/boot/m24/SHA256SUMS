@@ -1,0 +1,10 @@
+82e2685751b748d7fcccb4fdc43ae93c54cc92087889888114f6775d5eb65d54  ./README.md
+f3bb5c717dae74b8c644191c35228d5b5875e6dc7339e8c0432d68a9dffe3528  ./evidence/delivered-elf-check.json
+92fb14353e58cb007c1962836f0c7a701c885ac51d7f6d4084b42b9eaf489621  ./evidence/elf-debug-strip-verification.json
+1bf4fa5e6c66b4316627f40f680a9f205f3f7dc757d62a7e3b57336638047efb  ./evidence/host-read-test.txt
+82769871e1388c7f2d666aaa4ed2fea54f9259c1a15dfd42697a3d58bb1fd83a  ./evidence/prepare.txt
+3ca56acbb3eb8d75fdbae0f8a21aa875e1fc717120dfb78692fecf0699dd5049  ./evidence/verified-build.json
+99abcaea98bb064647b3d1aea6e1f1ab276a269569aae63f01736cb3622bc01f  ./evidence/板级编译审计.md
+12e62923a6ec58b99be6830e6d5081701c99751399d328e8a3d11fab4a377c53  ./source/来源与许可.md
+8dda88a76ba60eb6861ea9e14060b0aa2b216195efe5985923899b1741245e9e  ./tools/check-delivered-elf.py
+26a846b50022a94451c7257fd3cc3f47a513fbb348002f372be9902da2f62bfc  ./tools/verify_elf_copy.py
