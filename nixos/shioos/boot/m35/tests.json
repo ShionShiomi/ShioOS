@@ -1,0 +1,1 @@
+{"parser_accept": 1, "parser_reject": 11, "corrupt_v4_reject": 6, "bad_root_file_reject": 3, "scope": "host data-only tests, not stage1 execution"}

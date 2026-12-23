@@ -1,0 +1,83 @@
+{
+  "aosp_commit": "954bc3ead5e679005fddf3484d247f2557b3c2c9",
+  "aosp_files_sha256": {
+    "gki/generate_gki_certificate.py": "1bb1feec68a13da18d581aa2c631798f86f6bc10b55d587b2dd31446a0f8a203",
+    "include/bootimg/bootimg.h": "9adba595989e15b3343969cdc508df666e0c05d3b8a38aa362bd9945302c814e",
+    "mkbootimg.py": "37d84b3d162e0bc62e36c1f4e1c63c85ea0caa9f29be023eb2f8efe006ad948c",
+    "unpack_bootimg.py": "06b54dd9a07c5281778e29e234e76f6e3faee8bf0c904a5ef88fdee30eeed12e"
+  },
+  "boot_executed": false,
+  "busybox_sha256": "7d93682be37cf6ed46699f6fff546b80bf133cf8ec342c2d04bc23387f78bc34",
+  "codec": "LZ4 legacy",
+  "cpio_bytes": 1981952,
+  "cpio_sha256": "dd5a884f0158fe50cea9dae17063557046c8ecbac29625eaae5b9f6cbea01ef5",
+  "files": {
+    "ShioOS-M35-M28-stage1.cpio.lz4": "0077203837eaaf45c8ab544c836255ac6c5d723d015323c512a341144932e9a2",
+    "ShioOS-M35-init_boot-v4-component-NOT-FOR-FLASH.img": "0dabb015ac2876453f0b4df19547469c266d805b6f120f615147526582397d02"
+  },
+  "header": {
+    "all_padding_zero": true,
+    "empty_cmdline": true,
+    "exact_payload_extent": true,
+    "fixture_bytes": 1171456,
+    "fixture_sha256": "0dabb015ac2876453f0b4df19547469c266d805b6f120f615147526582397d02",
+    "header_size": 1584,
+    "header_version": 4,
+    "kernel_bytes": 0,
+    "kernel_sha256": null,
+    "no_dtb_field_or_separate_dtb_payload_in_boot_v4": true,
+    "os_version_zero": true,
+    "page_size": 4096,
+    "physical_handoff_or_boot_authorized": false,
+    "ramdisk_bytes": 1164358,
+    "ramdisk_sha256": "0077203837eaaf45c8ab544c836255ac6c5d723d015323c512a341144932e9a2",
+    "reserved_fields_zero": true,
+    "role": "split-ramdisk",
+    "signature_size_zero": true
+  },
+  "init_sha256": "cd89f24ddea560c557874adfa2af4004bd234a78e8d265a2c7b11f98bc4f8d8e",
+  "members": [
+    "bin",
+    "dev",
+    "proc",
+    "sys",
+    "run",
+    "newroot",
+    "dev/console",
+    "dev/null",
+    "bin/busybox",
+    "init"
+  ],
+  "not_a_flashable_system": true,
+  "official_extracted_payloads_match": true,
+  "physical_root_mapping_known": false,
+  "role": "generic-init_boot-only",
+  "root": {
+    "files": {
+      "/nix/store/03g549wxqi07rd96r4xv4gy2qd2m342j-nixos-system-ylp-w00-27.05pre-git/init": "fef51411cbafd8256be6cc0cd4e759c90755627653bd7a324bad4c09167d3366",
+      "/nix/store/68g78bby5y2m9agwc2rvi3j5phmqkma1-shioctl-actions-0.2.0/libexec/shio-actions/processes.py": "03c9b3899a445d4a3b500b57a552c0fa59d9cab3a8e23dae6ab2b5f106f39f2c",
+      "/opt/shioos/workspace-example.json": "c4ff68063483d1943426eeb6bfb3b24d6f3d88ed1c7d3263dda06ff7d59d7c3e"
+    },
+    "fstab_root_records": 1,
+    "label": "YLP-ROOTFS",
+    "links": {
+      "/nix/store/68g78bby5y2m9agwc2rvi3j5phmqkma1-shioctl-actions-0.2.0/bin/shioctl-actions": "../libexec/shio-actions/shioctl-actions",
+      "/nix/var/nix/gcroots/shioctl-actions": "/nix/store/68g78bby5y2m9agwc2rvi3j5phmqkma1-shioctl-actions-0.2.0",
+      "/opt/shioos/bin/shioctl-actions": "/nix/store/68g78bby5y2m9agwc2rvi3j5phmqkma1-shioctl-actions-0.2.0/bin/shioctl-actions"
+    },
+    "raw_bytes": 2677014528,
+    "raw_sha256": "069413d0b681960bd24c0693eba78163970fe95f4ebc898fe52a6ebdfb631f17",
+    "uuid": "44444444-4444-4444-8888-888888888888"
+  },
+  "root_dependency_compressed_sha256": "907ee0a699ebba0173b98cab4a9d54f18185d8ba0048c508fc38e4afb3e35616",
+  "shioos_reference_commit": "4731f77c118cd799f1d0c4c07f8f9c6c8b030d9c",
+  "tests": {
+    "bad_root_file_reject": 3,
+    "corrupt_v4_reject": 6,
+    "parser_accept": 1,
+    "parser_reject": 11,
+    "scope": "host data-only tests, not stage1 execution"
+  },
+  "two_independent_builds_byte_equal": true,
+  "vendor_firmware_included": false
+}
