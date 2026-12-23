@@ -1,0 +1,28 @@
+{
+  "artifact": "ShioOS-M27-M26-readonly-stage1-NOT-FOR-FLASH.cpio.gz",
+  "bytes": 1018030,
+  "sha256": "c6d5bc7f2691f622a0c725cce47e496801fe2c2645fd1b3e7ab07a509fc4ac8e",
+  "uncompressed_cpio_bytes": 1980928,
+  "two_builds_identical": true,
+  "validated_kernel": "generic ARM64 Linux 6.18.68",
+  "board_7_4_run": false,
+  "hardware_run": false,
+  "stage1_pid1": true,
+  "only_guest_disk": "read-only M26 test image",
+  "underlying_root_sha_before_and_after": "bd109962c9414b141e9cbf3739cd73aaf01fe752e5653c771d2079ee156a023b",
+  "ordered_markers": [
+    "SHIO_STAGE1=started",
+    "ro without journal",
+    "SHIO_STAGE1=M26-matched-read-only",
+    "SHIO_STAGE1=exec-M26-init-ram-overlay",
+    "<<< NixOS Stage 2 >>>",
+    "running activation script",
+    "systemd[1]: systemd 262.2 running",
+    "All filesystems unmounted.",
+    "reboot: Power down"
+  ],
+  "early_dev_fd_error_after_fix": false,
+  "generic_overlay_module_taint_logged": true,
+  "raw_serial_published": false,
+  "firmware_or_root_device_selection_included": false
+}

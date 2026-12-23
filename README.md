@@ -32,3 +32,5 @@ SHIO_TEST_ENTRY="$pkg/bin/shioctl-actions" python3 -IB nixos/shioos/actions/test
 [M24 YLP-W00 U-Boot 交叉编译](nixos/shioos/boot/m24/README.md)：实际板级 ELF 已构建，但尚无对应控制 DTB，未部署。
 
 [M25 板级原生 Linux 启动内容卷](nixos/shioos/boot/m25/README.md)：实建 64 MiB ext4，并通过上游实际 C 读取路径的 14 项宿主测试；需合法已运行的板级 U-Boot 与匹配设备启动信息，不能直接 Dioxamine 启动或刷入。
+
+[M27 只读根盘的早期启动交接](nixos/shioos/boot/m27/README.md)：1,018,030 B ARM64 initramfs，在通用 ARM64 6.18.68 参考环境从 /init 切入 M26 NixOS，底盘 SHA 不变；7.4 板级内核仅核查配置，尚未经真机启动。

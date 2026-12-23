@@ -1,0 +1,40 @@
+{
+  "board_config_sha256": "fed5e82ec33e7a823e5ff982d082a87bc2c1eea9d07dc7b4785c471db9034914",
+  "board_image_sha256": "908c7685cd500997293eb199104ae9091a9ec19c3a0a2523ff7f82b7da638bcc",
+  "built_in": [
+    "BLK_DEV_INITRD",
+    "RD_GZIP",
+    "BINFMT_ELF",
+    "BINFMT_SCRIPT",
+    "DEVTMPFS",
+    "SYSFS",
+    "PROC_FS",
+    "TMPFS",
+    "BLOCK",
+    "EFI_PARTITION",
+    "SCSI",
+    "BLK_DEV_SD",
+    "SCSI_UFSHCD",
+    "SCSI_UFSHCD_PLATFORM",
+    "SCSI_UFS_QCOM",
+    "PHY_QCOM_QMP_UFS",
+    "QCOM_COMMAND_DB",
+    "QCOM_RPMH",
+    "QCOM_CLK_RPMH",
+    "REGULATOR_QCOM_RPMH",
+    "INTERCONNECT_QCOM_KAANAPALI",
+    "EXT4_FS",
+    "OVERLAY_FS"
+  ],
+  "root_uuid": "44444444-4444-4444-8888-888888888888",
+  "root_label": "YLP-ROOTFS",
+  "root_raw_sha256": "bd109962c9414b141e9cbf3739cd73aaf01fe752e5653c771d2079ee156a023b",
+  "stage2_init_bytes": 5345,
+  "init_sha256": "fef51411cbafd8256be6cc0cd4e759c90755627653bd7a324bad4c09167d3366",
+  "m21_marker_sha256": "c4ff68063483d1943426eeb6bfb3b24d6f3d88ed1c7d3263dda06ff7d59d7c3e",
+  "generated_fstab_records": [
+    "/dev/disk/by-label/YLP-ROOTFS / ext4 x-initrd.mount 0 1"
+  ],
+  "other_disks_or_swap_in_fstab": false,
+  "board_validated": false
+}

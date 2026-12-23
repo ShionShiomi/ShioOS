@@ -1,0 +1,69 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: MIT
+# M26 stage-2 test handoff only. No autodiscovery, initial shell, or disk writes.
+set -f
+B=/bin/busybox
+TOP=/nix/store/03g549wxqi07rd96r4xv4gy2qd2m342j-nixos-system-ylp-w00-27.05pre-git
+stop() { echo "SHIO_STAGE1_STOP=$1"; while :; do "$B" sleep 3600; done; }
+need() { "$@" || stop "$1:$2"; }
+[ "$$" = 1 ] || exit 2
+need "$B" mount -t proc -o nosuid,nodev,noexec proc /proc
+need "$B" mount -t sysfs -o nosuid,nodev,noexec sysfs /sys
+need "$B" mount -t devtmpfs -o nosuid devtmpfs /dev
+echo SHIO_STAGE1=started
+# Gate both the board-independent handoff and downstream mount generators.
+# No path, label search, slot selection, or "first disk" fallback.
+mode=0; fstab=0; gpt=0; src=; count=0
+IFS=' ' read -r line </proc/cmdline || stop cmdline
+for word in $line; do
+  case "$word" in
+    shio.test=ro-m26) mode=$((mode+1));;
+    fstab=no) fstab=$((fstab+1));;
+    systemd.gpt_auto=0) gpt=$((gpt+1));;
+    shio.rootdev=*) count=$((count+1)); src=${word#shio.rootdev=};;
+    shio.*|fstab|fstab=*|rd.fstab|rd.fstab=*|systemd.gpt_auto*|rd.systemd.gpt_auto*|root=*|resume=*|mount.usr=*|systemd.mount-extra=*|rd.systemd.mount-extra=*|systemd.swap-extra=*|rd.systemd.swap-extra=*|systemd.run=*) stop conflicting-param;;
+  esac
+done
+[ "$mode:$fstab:$gpt:$count" = 1:1:1:1 ] || stop explicit-test-parameters-required
+case "$src" in /dev/*) name=${src#/dev/};; *) stop bad-device-name;; esac
+case "$name" in ""|*[!a-zA-Z0-9_-]*) stop bad-device-name;; esac
+n=0; while [ ! -b "$src" ]; do [ "$n" -lt 10 ] || stop no-named-device; "$B" sleep 1; n=$((n+1)); done
+[ ! -L "$src" ] || stop indirect-device
+[ "$("$B" blockdev --getro "$src")" = 1 ] || stop writable-device
+[ "$("$B" blockdev --getsize64 "$src")" = 2677014528 ] || stop wrong-size
+# ext4 superblock UUID: 16 bytes at 1024 + 104, read only this exact source.
+u=$("$B" dd if="$src" bs=1 skip=1128 count=16 2>/dev/null | "$B" od -An -v -tx1 | "$B" tr -d ' \n')
+[ "$u" = 44444444444444448888888888888888 ] || stop wrong-fs-uuid
+need "$B" mount -t tmpfs -o size=256m,mode=0755,nosuid,nodev tmpfs /run
+need "$B" mkdir -p /run/shio-stage1/lower /run/shio-stage1/upper /run/shio-stage1/work /run/keys
+need "$B" mount -t ext4 -o ro,noload,nodev,nosuid "$src" /run/shio-stage1/lower
+L=/run/shio-stage1/lower
+check() { [ ! -L "$1" ] && [ -f "$1" ] && [ "$("$B" sha256sum "$1" | "$B" cut -d' ' -f1)" = "$2" ] || stop wrong-generation; }
+check "$L$TOP/init" fef51411cbafd8256be6cc0cd4e759c90755627653bd7a324bad4c09167d3366
+check "$L/opt/shioos/workspace-example.json" c4ff68063483d1943426eeb6bfb3b24d6f3d88ed1c7d3263dda06ff7d59d7c3e
+echo SHIO_STAGE1=M26-matched-read-only
+need "$B" mount -t overlay -o lowerdir=/run/shio-stage1/lower,upperdir=/run/shio-stage1/upper,workdir=/run/shio-stage1/work overlay /newroot
+# Test the overlay by creating a temporary file in its RAM upper, never lower.
+P=.shio-stage1-probe
+[ ! -e "/newroot/$P" ] && [ ! -L "/newroot/$P" ] || stop overlay-probe-exists
+echo m26-ram-only >"/newroot/$P" || stop overlay-write
+[ -f "/run/shio-stage1/upper/$P" ] && [ ! -e "$L/$P" ] || stop overlay-not-isolated
+need "$B" rm "/newroot/$P"
+# devtmpfs supplies device nodes, not the /dev/fd links Bash uses for
+# process substitution during NixOS activation. Add these to its RAM mount.
+for pair in fd:/proc/self/fd stdin:/proc/self/fd/0 stdout:/proc/self/fd/1 stderr:/proc/self/fd/2; do
+  path=/dev/${pair%%:*}; target=${pair#*:}
+  if [ -L "$path" ]; then [ "$("$B" readlink "$path")" = "$target" ] || stop bad-dev-link
+  else need "$B" ln -s "$target" "$path"; fi
+done
+need "$B" mkdir -p /dev/shm /dev/pts
+need "$B" mount -t tmpfs -o mode=1777,nosuid,nodev tmpfs /dev/shm
+need "$B" mount -t devpts -o mode=0620,ptmxmode=0666,gid=3,nosuid,noexec devpts /dev/pts
+need "$B" mount -t ramfs -o mode=0750,nosuid,nodev ramfs /run/keys
+# Original stage-2 init expects system API mounts to exist already.
+for fs in dev sys proc run; do
+  [ -d "/newroot/$fs" ] && [ ! -L "/newroot/$fs" ] || stop invalid-mountpoint
+  need "$B" mount -o move "/$fs" "/newroot/$fs"
+done
+echo SHIO_STAGE1=exec-M26-init-ram-overlay
+exec "$B" switch_root /newroot "$TOP/init"

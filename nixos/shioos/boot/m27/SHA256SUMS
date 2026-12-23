@@ -1,0 +1,7 @@
+b2ba0f84f207461b554afe5cd6363ca08a8fada8e4a0268138a8726f047dfe7c  ./README.md
+48b9ed6336ac80bdfae167277c15e604fc3fb33008a53eed8167fb45a0c2cfef  ./build.py
+87db8bbdce6fd416d4d13d5be8a97c895f3b90024706b9df634f7dc5729f13b0  ./evidence/inputs.json
+f64dff50a2bc8cb1811111ec73559b4db4feeef4a0d7210d8fedd948bdcfab65  ./evidence/reference-handoff.json
+194b924b5bc7759a3fe79e535582af464d04fdc81b36e5c9d2ab952dd673391d  ./init
+bfb403af5ff71a7b34b2335d27685fdcf6ec6832da827ae9eda62898bbe481ae  ./test/inspect_inputs.py
+33df28bd7f3815993ad0b0ec668aed155b8a03955289f9668c16f1555afbd8b7  ./test/vm.py
