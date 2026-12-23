@@ -1,0 +1,75 @@
+{
+  "aosp": {
+    "commit": "954bc3ead5e679005fddf3484d247f2557b3c2c9",
+    "repo": "https://android.googlesource.com/platform/system/tools/mkbootimg",
+    "source_files_verified": 4,
+    "tag": "android-16.0.0_r4"
+  },
+  "boot_tested": false,
+  "candidate": {
+    "bytes": 24547328,
+    "file": "YLP-W00-M33-Android-v4-boot.NOT-FOR-FLASH.bin",
+    "header": {
+      "empty_cmdline": true,
+      "empty_os_version": true,
+      "gki_signature_bytes": 0,
+      "header_bytes": 1584,
+      "header_version": 4,
+      "kernel_bytes": 24539648,
+      "ramdisk_bytes": 0
+    },
+    "kernel_offset": 4096,
+    "kernel_padding_bytes": 3584,
+    "sha256": "2f9e100deb0db6e29913431ffced035bfa15542cf57f4bb5262bf53caba6d9e0",
+    "trailing_bytes": 0,
+    "within_observed_stock_backup_size": true
+  },
+  "flashable": false,
+  "independent_rejection_cases": [
+    "appended",
+    "changed_payload",
+    "header_padding",
+    "header_size",
+    "kernel_padding",
+    "kernel_size",
+    "magic",
+    "nonempty_cmdline",
+    "ramdisk_size",
+    "signature_size",
+    "truncated",
+    "version"
+  ],
+  "m33_input": {
+    "archive_sha256": "6403044ea7e76791645bf6c86a36b40cb5987f15ea4ed2a284a1ce3af6bdc0e3",
+    "arm64": {
+      "flags": 10,
+      "runtime_bytes": 29032448,
+      "text_offset": 0
+    },
+    "kernel_bytes": 24539648,
+    "kernel_sha256": "b5a03127d25e5d9c60dad0155072123d75ad4a9d34e5183f81fe7dbd5dc2288e"
+  },
+  "official_unpack_matches_kernel_exactly": true,
+  "official_unpack_ramdisk_empty": true,
+  "repeat_bytes_equal": true,
+  "scope": "Offline assembly only; no device operation, signing, verified boot acceptance or physical boot",
+  "source_header_comparison": "same v4/split-kernel/no boot ramdisk, no producer-specific header copied",
+  "stock_reference": {
+    "arm64": {
+      "flags": 10,
+      "runtime_bytes": 40632320,
+      "text_offset": 0
+    },
+    "header": {
+      "empty_cmdline": true,
+      "empty_os_version": true,
+      "gki_signature_bytes": 0,
+      "header_bytes": 1584,
+      "header_version": 4,
+      "kernel_bytes": 39881216,
+      "ramdisk_bytes": 0
+    },
+    "partition_file_bytes": 100663296,
+    "slot": "A (owner root-after snapshot; not current B-slot)"
+  }
+}
