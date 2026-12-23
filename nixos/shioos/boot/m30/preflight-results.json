@@ -1,0 +1,48 @@
+{
+  "complete": {
+    "calls": {
+      "check_path": 2,
+      "lists_driver_lookup_name": 2,
+      "match": 8,
+      "ylp_icc_prepare": 1,
+      "ylp_resolve_resources": 1,
+      "ylp_suppliers_prepare": 1
+    },
+    "resolver": 0,
+    "suppliers_prepare": 0
+  },
+  "disabled_rsc": {
+    "calls": {
+      "ylp_resolve_resources": 1,
+      "ylp_suppliers_prepare": 1
+    },
+    "resolver": 0,
+    "suppliers_prepare": -2
+  },
+  "m29": {
+    "calls": {
+      "ylp_resolve_resources": 1,
+      "ylp_suppliers_prepare": 1
+    },
+    "resolver": 0,
+    "suppliers_prepare": -2
+  },
+  "missing_domain": {
+    "calls": {
+      "ylp_resolve_resources": 1,
+      "ylp_suppliers_prepare": 1
+    },
+    "resolver": 0,
+    "suppliers_prepare": -2
+  },
+  "missing_vote": {
+    "calls": {
+      "check_path": 1,
+      "ylp_icc_prepare": 1,
+      "ylp_resolve_resources": 1,
+      "ylp_suppliers_prepare": 1
+    },
+    "resolver": 0,
+    "suppliers_prepare": -19
+  }
+}
