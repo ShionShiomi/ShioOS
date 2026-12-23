@@ -1,0 +1,34 @@
+{
+  "files": {
+    "Image": {
+      "bytes": 24343040,
+      "sha256": "908c7685cd500997293eb199104ae9091a9ec19c3a0a2523ff7f82b7da638bcc"
+    },
+    "board.dtb": {
+      "bytes": 118518,
+      "sha256": "2a83629b064d91b282bcf8fc582b8143200bc7a28969ab255146a4a94a2ff138"
+    },
+    "cmdline": {
+      "bytes": 27,
+      "sha256": "0c4e5ca12f70b1d5224ab7c4197540fb679c00388e7f726317fef2fb81715ff5"
+    },
+    "initramfs.cpio.gz": {
+      "bytes": 561,
+      "sha256": "9b9136b4711de0eeed743a92cda009129fa0be33a0d7d8a4de816578fca6e685"
+    }
+  },
+  "fs_uuid": "5d34f7e7-d138-5a13-9cf9-12f291af0eb0",
+  "kernel_header": {
+    "file_bytes": 24343040,
+    "flags": 10,
+    "memory_extent_bytes": 26738688
+  },
+  "purpose": "offline reader content only; no GPT, control DT, authorized selection or device packaging",
+  "raw": {
+    "bytes": 67108864,
+    "file": "ShioOS-YLP-W00-VB-native-reader-content-NOT-FOR-FLASH.ext4",
+    "sha256": "32b13ce9b241a3a40dc9c8f1d25c803c68c7d092ce2c3a7d1595efc376be7536"
+  },
+  "schema": "shioos-ylp-native-content-v1",
+  "source_archive_sha256": "92e29086d56559eff0d2c27537bec7fe6ff7710f1959870e9212eeb35238fbc6"
+}

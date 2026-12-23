@@ -1,0 +1,72 @@
+[
+  {
+    "case": "exact-four-files",
+    "accepted": true,
+    "result": "reader_rc=0 finish=1 block_reads=99"
+  },
+  {
+    "case": "different-volume-uuid",
+    "accepted": false,
+    "result": "reader_rc=-22 finish=0 block_reads=1"
+  },
+  {
+    "case": "wrong-kernel-digest",
+    "accepted": false,
+    "result": "reader_rc=-74 finish=0 block_reads=44"
+  },
+  {
+    "case": "wrong-kernel-length",
+    "accepted": false,
+    "result": "reader_rc=-74 finish=0 block_reads=14"
+  },
+  {
+    "case": "wrong-board-dtb-digest",
+    "accepted": false,
+    "result": "reader_rc=-74 finish=0 block_reads=61"
+  },
+  {
+    "case": "wrong-board-dtb-length",
+    "accepted": false,
+    "result": "reader_rc=-74 finish=0 block_reads=59"
+  },
+  {
+    "case": "wrong-initramfs-digest",
+    "accepted": false,
+    "result": "reader_rc=-74 finish=0 block_reads=79"
+  },
+  {
+    "case": "wrong-initramfs-length",
+    "accepted": false,
+    "result": "reader_rc=-74 finish=0 block_reads=78"
+  },
+  {
+    "case": "wrong-cmdline-digest",
+    "accepted": false,
+    "result": "reader_rc=-74 finish=0 block_reads=99"
+  },
+  {
+    "case": "wrong-cmdline-length",
+    "accepted": false,
+    "result": "reader_rc=-74 finish=0 block_reads=98"
+  },
+  {
+    "case": "short-first-block-read",
+    "accepted": false,
+    "result": "reader_rc=-22 finish=0 block_reads=1"
+  },
+  {
+    "case": "short-late-block-read",
+    "accepted": false,
+    "result": "reader_rc=-74 finish=0 block_reads=90"
+  },
+  {
+    "case": "not-clean",
+    "accepted": false,
+    "result": "reader_rc=-22 finish=0 block_reads=1"
+  },
+  {
+    "case": "original-still-accepted",
+    "accepted": true,
+    "result": "reader_rc=0 finish=1 block_reads=99"
+  }
+]

@@ -29,3 +29,5 @@ SHIO_TEST_ENTRY="$pkg/bin/shioctl-actions" python3 -IB nixos/shioos/actions/test
 [M23 配套 vendor_boot 离线研究](nixos/shioos/boot/m23/README.md)：官方格式与原版 U-Boot 局部解析成功，非已验证真机启动镜像。
 
 [M24 YLP-W00 U-Boot 交叉编译](nixos/shioos/boot/m24/README.md)：实际板级 ELF 已构建，但尚无对应控制 DTB，未部署。
+
+[M25 板级原生 Linux 启动内容卷](nixos/shioos/boot/m25/README.md)：实建 64 MiB ext4，并通过上游实际 C 读取路径的 14 项宿主测试；需合法已运行的板级 U-Boot 与匹配设备启动信息，不能直接 Dioxamine 启动或刷入。
