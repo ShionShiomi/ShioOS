@@ -1,0 +1,95 @@
+{
+  "schema": "shioos.public-history.v1",
+  "project": "ShioOS",
+  "tested_on": "2026-12-23",
+  "original_public_fork": {
+    "url": "https://github.com/ShionShiomi/honor-ylp-linux",
+    "commit": "c6bf51e1ded9ea01f52603c53eafcf8168aa91c7",
+    "git_tree": "23f8cf88837780dee12a758cc77ea75f82a342ee"
+  },
+  "public_board": "https://github.com/ydog0654/honor-ylp-linux",
+  "public_port_module_data_commit": "911e9d3f1aacd0346c3b9f434fb3d64266c3364e",
+  "nixpkgs": {
+    "commit": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "source_nar_sha256": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io="
+  },
+  "desktop": {
+    "denial": "v0.7.6",
+    "commit": "15b033b19335647808d19df7a75ace4fd48e8fa0",
+    "release_binaries_in_source_tree": false
+  },
+  "historical_integration_chain": [
+    {
+      "milestone": "M12",
+      "patch_sha256": "b82ec70b4a0c2bcc915680db4ceddf9f93f71ec759a26ab886c0347da8ca8aea",
+      "git_tree": "d14f71d62bd7659d2f65e0b93af1f71e6ac6a78b"
+    },
+    {
+      "milestone": "M13",
+      "patch_sha256": "c918ed167804dc69438983b9a1890df4e621e49b48c18d8d7c81c2443737104d",
+      "git_tree": "1c4f339cda84c5779315861b26052dbe7f7fb54f"
+    },
+    {
+      "milestone": "M14",
+      "patch_sha256": "1f441e418bc524031cc5f54f77ab575dd75197dafd54b164233d8e96dd1462a8",
+      "git_tree": "f2bb1169f76910302cc1542a6e25ec8a611efe3c"
+    },
+    {
+      "milestone": "M16a",
+      "patch_sha256": "e946845d2793982948b91c2b3026ee9729cba604fdb4b5f07dc73c7e3bee21cd",
+      "git_tree": "6aaf45d31f1124b83ff649c1f880a3fa335e84ec"
+    },
+    {
+      "milestone": "M17",
+      "patch_sha256": "613b9273a1a7e98d759484cc611a8ad275b37fa351a403d447a2334a8a5df0d1",
+      "git_tree": "3835202e85eb6b06515d6ba77d4248f6ea1f5581"
+    },
+    {
+      "milestone": "M19",
+      "patch_sha256": "55abd8368a367c0aaeaab03cbab9b93bc9f43949f4769ba0cf3f205fd8befe4d",
+      "git_tree": "652f96fcf6e09322c6514f383fdf7868c35cdbda"
+    }
+  ],
+  "m19_rootfs": {
+    "scope": "generic ARM64 stage2 userspace, unpartitioned ext4 with 36 passive module files (no board kernel or device boot chain)",
+    "historical_bytes": 2677014528,
+    "historical_raw_sha256": "f4efbe374f20649869f0eb97419d4f0200eabfa476dbd1d53c61b936903c80fb",
+    "historical_zst_bytes": 487397959,
+    "historical_zst_sha256": "0e4c21fcb9322c0e840d8a2417af0ac903f26c92912894acd6031959c9c0674d",
+    "restored_raw_bytes": 2677014528,
+    "restored_raw_sha256": "2625a838e814d74ee8bee7857c38dfb3f39b7f1a87e6cb345f422a07b5a2bf4d",
+    "restored_zst_bytes": 487397953,
+    "restored_zst_sha256": "347eb6dc85039914b4f091388094243763f7f37afc3741bda2d6cbd80d7dc39a",
+    "both_system_generation_nar_sha256": "cbd1e4ab733a282c451ddc108bc506b64688728d02a4ea89888f39503e67ac24",
+    "identical_ext4_bytes": false,
+    "historical_efi_evidence_is_not_an_actions_test_or_new_ext4_run": true,
+    "contains_m20": false
+  },
+  "m19_efi_parser_addon": {
+    "patch_sha256": "0815a60082b76503a71b68464de4658ec0b63f2b878bb16eaf95b3262f77eb15",
+    "applied_parser_file_sha256": "e5ea5992bcb06f1dcb538ec5174d15d644f3a70719de0359887904630b8ff245",
+    "changes_product": false
+  },
+  "m20_original": {
+    "git_tree": "433e869e2f02f11cde2ece639d8b16cf53178f03",
+    "delta_sha256": "c0001f77e9bac8a398372097566dc7421280465c1d4bfe670b77282a594b5842",
+    "real_ordinary_user_nix_action_demo": true,
+    "arm64_source_evaluated_not_run": true
+  },
+  "public_current": {
+    "reconstructed_git_tree": "7f72da43c9aaaa4f17e7f65a09f960bd03a0b2a3",
+    "changes_from_original_m20": [
+      "Reject user-manager unit mutations; named status is not provenance.",
+      "Standalone native Nix entry retains the same pinned Nixpkgs; documentation and regression tests updated."
+    ],
+    "restored_exact_m19_git_tree": "652f96fcf6e09322c6514f383fdf7868c35cdbda",
+    "current_scope": "source and native test package only, not inside restored M19 ext4",
+    "public_action_tests": 61,
+    "prior_software_regressions_replayed": 169,
+    "materializer_tests": 5,
+    "actual_installed_native_e2e_repeats": 7,
+    "native_x86_64_action_output": "/nix/store/9w8ddaag7knh9h7rcccgh26zj4shs38l-shioctl-actions-0.1.0",
+    "current_arm64_runtime_verified": false,
+    "physical_hardware_modified": false
+  }
+}

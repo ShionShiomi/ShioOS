@@ -1,0 +1,311 @@
+diff --git a/compositor/flutter-engine/src/host.rs b/compositor/flutter-engine/src/host.rs
+index 5d2b121..5302dcc 100644
+--- a/compositor/flutter-engine/src/host.rs
++++ b/compositor/flutter-engine/src/host.rs
+@@ -11,7 +11,7 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+ use std::sync::{Arc, Condvar, Mutex};
+ use std::thread::{self, ThreadId};
+
+-use crate::{EngineError, EngineLibrary, LoadError, RunningEngine, sys};
++use crate::{EngineError, EngineLibrary, LoadError, RunningEngine, ShioM8Span, shio_m8_mark, sys};
+
+ // These values are deliberately far above Denial's normal traffic. They are
+ // boundary guards, not protocol limits: a corrupt/pathological engine message
+@@ -1070,17 +1070,23 @@ fn catch_ffi_unwind<R>(fallback: R, callback: impl FnOnce() -> R) -> R {
+ }
+
+ unsafe extern "C" fn make_current(data: *mut c_void) -> bool {
+-    dispatch(data, false, |state| {
++    let trace = ShioM8Span::enter("ffi.make_current", 0);
++    let result = dispatch(data, false, |state| {
+         let current = state.handler.make_current();
+         if current {
+             queue_raster_sentinel(state, data);
+         }
+         current
+-    })
++    });
++    trace.finish(result as i64);
++    result
+ }
+
+ unsafe extern "C" fn clear_current(data: *mut c_void) -> bool {
+-    dispatch(data, false, |state| state.handler.clear_current())
++    let trace = ShioM8Span::enter("ffi.clear_current", 0);
++    let result = dispatch(data, false, |state| state.handler.clear_current());
++    trace.finish(result as i64);
++    result
+ }
+
+ unsafe extern "C" fn make_resource_current(data: *mut c_void) -> bool {
+@@ -1102,6 +1108,14 @@ unsafe extern "C" fn framebuffer(data: *mut c_void, info: *const sys::FlutterFra
+ }
+
+ unsafe extern "C" fn present(data: *mut c_void, info: *const sys::FlutterPresentInfo) -> bool {
++    let trace = ShioM8Span::enter("ffi.present", 0);
++    // SAFETY: forwards the same Flutter-owned arguments and lifetime.
++    let result = unsafe { present_inner(data, info) };
++    trace.finish(result as i64);
++    result
++}
++
++unsafe fn present_inner(data: *mut c_void, info: *const sys::FlutterPresentInfo) -> bool {
+     if info.is_null() {
+         return false;
+     }
+@@ -1289,6 +1303,14 @@ unsafe extern "C" fn collect_backing_store(
+ }
+
+ unsafe extern "C" fn present_view(info: *const sys::FlutterPresentViewInfo) -> bool {
++    let trace = ShioM8Span::enter("ffi.present_view", 0);
++    // SAFETY: forwards the same Flutter-owned arguments and lifetime.
++    let result = unsafe { present_view_inner(info) };
++    trace.finish(result as i64);
++    result
++}
++
++unsafe fn present_view_inner(info: *const sys::FlutterPresentViewInfo) -> bool {
+     if info.is_null() {
+         return false;
+     }
+@@ -1431,7 +1453,9 @@ unsafe extern "C" fn populate_existing_damage(
+     framebuffer: isize,
+     damage: *mut sys::FlutterDamage,
+ ) {
++    let trace = ShioM8Span::enter("ffi.damage", (framebuffer != 0) as i64);
+     if damage.is_null() {
++        trace.finish(-1);
+         return;
+     }
+     // Leave a valid empty result even if the Rust handler panics.
+@@ -1442,7 +1466,7 @@ unsafe extern "C" fn populate_existing_damage(
+         (*damage).num_rects = 0;
+         (*damage).damage = ptr::null_mut();
+     }
+-    dispatch(data, (), |state| {
++    let rect_count = dispatch(data, -2, |state| {
+         EXISTING_DAMAGE.with(|storage| {
+             let mut storage = storage.borrow_mut();
+             storage.clear();
+@@ -1460,8 +1484,10 @@ unsafe extern "C" fn populate_existing_damage(
+                     storage.as_mut_ptr()
+                 };
+             }
+-        });
++            storage.len() as i64
++        })
+     });
++    trace.finish(rect_count);
+ }
+
+ unsafe extern "C" fn resolve_proc(data: *mut c_void, name: *const std::ffi::c_char) -> *mut c_void {
+@@ -1554,9 +1580,11 @@ fn queue_raster_sentinel(state: &CallbackState, data: *mut c_void) {
+     // SAFETY: the handle belongs to the live engine retaining `data`; the
+     // callback state outlives every render-thread task until shutdown joins
+     // that thread.
++    let trace = ShioM8Span::enter("raster.sentinel_post", 0);
+     let result = unsafe {
+         (state.post_render_thread_task)(handle as sys::FlutterEngine, Some(raster_idle), data)
+     };
++    trace.finish(result as i64);
+     if result != sys::FlutterEngineResult_kSuccess {
+         state
+             .raster_sentinel_pending
+@@ -1566,12 +1594,14 @@ fn queue_raster_sentinel(state: &CallbackState, data: *mut c_void) {
+ }
+
+ unsafe extern "C" fn raster_idle(data: *mut c_void) {
++    let trace = ShioM8Span::enter("raster.sentinel_run", 0);
+     dispatch(data, (), |state| {
+         state
+             .raster_sentinel_pending
+             .store(false, Ordering::Release);
+         state.handler.raster_idle();
+     });
++    trace.finish(0);
+ }
+
+ unsafe extern "C" fn release_render_thread_resources(data: *mut c_void) {
+diff --git a/compositor/flutter-engine/src/lib.rs b/compositor/flutter-engine/src/lib.rs
+index 24ca27a..4d5a7e9 100644
+--- a/compositor/flutter-engine/src/lib.rs
++++ b/compositor/flutter-engine/src/lib.rs
+@@ -16,6 +16,9 @@ use libloading::Library;
+
+ mod host;
+ pub mod scene;
++mod shio_m8;
++#[doc(hidden)]
++pub use shio_m8::{ShioM8Span, shio_m8_mark};
+
+ /// Virtual canvas for an imported external texture. Rectangles use x/y/width/height.
+ #[repr(C)]
+@@ -274,6 +277,9 @@ unsafe extern "C" fn render_outputs_progress(
+     completed: bool,
+     data: *mut c_void,
+ ) {
++    // The documented ticket completion may run without a present. Keep the
++    // ticket sequence separate from the producer's local broker transaction.
++    shio_m8_mark(if completed { "ticket.complete" } else { "ticket.begin" }, transaction_id as i64);
+     if completed {
+         // SAFETY: completion occurs exactly once, after all raster uses of the
+         // ticket, including requests producing no scene and shutdown paths.
+diff --git a/compositor/flutter-engine/src/shio_m8.rs b/compositor/flutter-engine/src/shio_m8.rs
+new file mode 100644
+index 0000000..2a8b8e7
+--- /dev/null
++++ b/compositor/flutter-engine/src/shio_m8.rs
+@@ -0,0 +1,83 @@
++//! Opt-in markers for the disposable ShioOS ARM64 guest; no scheduling changes.
++use std::io::{self, Write};
++use std::sync::OnceLock;
++use std::sync::atomic::{AtomicU64, Ordering};
++use std::{thread, time::Instant};
++
++const LIMIT: u64 = 4096;
++static EPOCH: OnceLock<Option<Instant>> = OnceLock::new();
++static SEQ: AtomicU64 = AtomicU64::new(1);
++
++fn emit(name: &'static str, phase: &'static str, call: u64, value: i64) -> u64 {
++    let Some(epoch) = EPOCH.get_or_init(|| {
++        (std::env::var_os("SHIO_M8_TRACE").as_deref() == Some(std::ffi::OsStr::new("1")))
++            .then(Instant::now)
++    }) else {
++        return 0;
++    };
++    // fetch_update saturates permanently at LIMIT+2; there is one loss marker.
++    let Ok(seq) = SEQ.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |old| {
++        (old <= LIMIT + 1).then_some(old + 1)
++    }) else {
++        return 0;
++    };
++    let (name, phase, call, value) = if seq == LIMIT + 1 {
++        ("trace.limit", "mark", 0, 0)
++    } else {
++        (name, phase, if phase == "enter" { seq } else { call }, value)
++    };
++    // Only hot-path integers/constant labels. Ignore I/O errors; do not panic
++    // across an FFI callback or log app payloads, pointers, or damage extents.
++    let _ = writeln!(
++        io::stderr().lock(),
++        "SHIO_M8 seq={seq} us={} tid={:?} event={name} phase={phase} call={call} value={value}",
++        epoch.elapsed().as_micros(),
++        thread::current().id()
++    );
++    if seq <= LIMIT { seq } else { 0 }
++}
++
++#[doc(hidden)]
++pub fn shio_m8_mark(name: &'static str, value: i64) {
++    emit(name, "mark", 0, value);
++}
++
++#[doc(hidden)]
++pub struct ShioM8Span {
++    name: &'static str,
++    id: u64,
++}
++
++impl ShioM8Span {
++    pub fn enter(name: &'static str, value: i64) -> Self {
++        Self { name, id: emit(name, "enter", 0, value) }
++    }
++
++    pub fn finish(mut self, value: i64) {
++        if self.id != 0 {
++            emit(self.name, "return", self.id, value);
++            self.id = 0;
++        }
++    }
++}
++
++impl Drop for ShioM8Span {
++    fn drop(&mut self) {
++        if self.id != 0 {
++            emit(self.name, "aborted", self.id, 0);
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn disabled_by_default() {
++        if std::env::var_os("SHIO_M8_TRACE").is_none() {
++            assert_eq!(ShioM8Span::enter("sample", 0).id, 0);
++            shio_m8_mark("sample", 1);
++        }
++    }
++}
+diff --git a/compositor/src/bin/deniald/flutter_runtime/renderer/handler/open_gl.rs b/compositor/src/bin/deniald/flutter_runtime/renderer/handler/open_gl.rs
+index 565fcc0..cff5e84 100644
+--- a/compositor/src/bin/deniald/flutter_runtime/renderer/handler/open_gl.rs
++++ b/compositor/src/bin/deniald/flutter_runtime/renderer/handler/open_gl.rs
+@@ -1391,32 +1391,40 @@ impl OpenGlHandler for FlutterGlHandler {
+     }
+
+     fn populate_existing_damage(&self, framebuffer: isize, damage: &mut Vec<sys::FlutterRect>) {
+-        eprintln!("SHIO_GL damage");
+-        let _audit_timer = RenderAuditCallbackTimer::new(
+-            self.render_audit.as_ref(),
+-            RenderAuditStage::ExistingDamage,
+-        );
+-        if framebuffer == 0 {
+-            return;
+-        }
+-        if !lock(&self.broker).populate_existing_damage(framebuffer, damage) {
+-            // Flutter should only ask about an FBO returned by framebuffer().
+-            // Unknown IDs still degrade safely instead of declaring no damage.
+-            warn!(
+-                framebuffer,
+-                "Flutter requested damage for an unknown output FBO"
++        let trace = denial_flutter_engine::ShioM8Span::enter("broker.damage", (framebuffer != 0) as i64);
++        let rects = (|| {
++            eprintln!("SHIO_GL damage");
++            let _audit_timer = RenderAuditCallbackTimer::new(
++                self.render_audit.as_ref(),
++                RenderAuditStage::ExistingDamage,
+             );
+-            let size = u32::try_from(framebuffer)
+-                .ok()
+-                .and_then(|framebuffer| self.target_info(framebuffer))
+-                .map_or(self.desktop_size, |target| target.size);
+-            damage.push(sys::FlutterRect {
+-                left: 0.0,
+-                top: 0.0,
+-                right: f64::from(size.width),
+-                bottom: f64::from(size.height),
+-            });
+-        }
++            if framebuffer == 0 {
++                return damage.len();
++            }
++            let known = lock(&self.broker).populate_existing_damage(framebuffer, damage);
++            // Logging happens only after the temporary broker guard is dropped.
++            denial_flutter_engine::shio_m8_mark("broker.lookup_return", known as i64);
++            if !known {
++                // Flutter should only ask about an FBO returned by framebuffer().
++                // Unknown IDs still degrade safely instead of declaring no damage.
++                warn!(
++                    framebuffer,
++                    "Flutter requested damage for an unknown output FBO"
++                );
++                let size = u32::try_from(framebuffer)
++                    .ok()
++                    .and_then(|framebuffer| self.target_info(framebuffer))
++                    .map_or(self.desktop_size, |target| target.size);
++                damage.push(sys::FlutterRect {
++                    left: 0.0,
++                    top: 0.0,
++                    right: f64::from(size.width),
++                    bottom: f64::from(size.height),
++                });
++            }
++            damage.len()
++        })();
++        trace.finish(rects as i64);
+     }
+
+     fn resolve_proc(&self, name: &CStr) -> *mut c_void {

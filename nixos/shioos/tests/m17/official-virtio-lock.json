@@ -1,0 +1,17 @@
+{
+  "files": {
+    "kernel/drivers/gpu/drm/virtio/virtio-gpu.ko.xz": "b28d3cc653b9f3ff55eef2d3a00b0d1f02af76872dd07e98ba239140bfab666b",
+    "kernel/drivers/virtio/virtio_dma_buf.ko.xz": "4cee368d231f5344e4041398263984ec25f5bb636e992cc04e6573717acf720e",
+    "modules.alias.bin": "d8dddee371c0dd61b599a7e3523276e853f3ccd6555563964db4093de0e4ac83",
+    "modules.builtin": "04fdc56d29ccd70d4c5c116963101f94b685b614ed6e2cae7c41ae681b0c7150",
+    "modules.builtin.bin": "d7362be7483c9f79dd644d02932de3088785af31a71412228a10a16fa441800e",
+    "modules.builtin.modinfo": "06a429a681826b184cbcc06545c2e4928ab57ffa50501944c6e752f8cc1a10e1",
+    "modules.dep": "94f9043d8963cc6bff957f7214b782443cb5d6a8a9e204a91f622f1344f2cdc1",
+    "modules.dep.bin": "cfbb19f6ce59d5bec05ed83cbc69484d2f81b8ebabf1db9efeb7c6e509a99388",
+    "modules.softdep": "fa9ab6c61db9051cde7072e28b88d5b713b5221da8c9547445ab281f73358009"
+  },
+  "generic_virtual_device_only": true,
+  "kernel": "6.18.68",
+  "official_iso_sha256": "773b45aabce9f6a5186c688a46f36cce1f402cad057921c179cadcaa8886139a",
+  "requested_module": "virtio_gpu"
+}

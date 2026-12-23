@@ -1,0 +1,21 @@
+diff --git a/nixos/shioos/tests/m17/replay.py b/nixos/shioos/tests/m17/replay.py
+index 90a348e..03b630d 100644
+--- a/nixos/shioos/tests/m17/replay.py
++++ b/nixos/shioos/tests/m17/replay.py
+@@ -32,8 +32,14 @@ def sanitize(s,gen):
+     out=[]
+     for x in text.splitlines():
+         if not any(re.search(q,x) for q in BOOT): continue
+-        if "Kernel command line:" in x and not x.endswith("Kernel command line: "+joint.boot_line(gen)):
+-            continue
++        if "Kernel command line:" in x:
++            # systemd-boot also writes the verified standard EFI initrd path
++            # ahead of the unchanged options. Keep only the exact observed
++            # direct or EFI form, rather than stripping authentic boot data.
++            opts=joint.boot_line(gen)
++            lines=("Kernel command line: "+opts,
++                   "Kernel command line: initrd=\\EFI\\ShioTest\\initrd "+opts)
++            if not x.endswith(lines): continue
+         # The kernel's generated ext4 UUID is not needed to bind it to virtual vda.
+         if "EXT4-fs (vda): mounted filesystem" in x:
+             x=x.split(" mounted filesystem",1)[0]+" mounted filesystem"

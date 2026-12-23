@@ -1,0 +1,37 @@
+diff --git a/.github/workflows/main.yml b/.github/workflows/main.yml
+index d98dd7c19488a20f75742393b423e72f29569483..1f284b82b705e9caf96b922f128f66ea2ce8e621 100644
+--- a/.github/workflows/main.yml
++++ b/.github/workflows/main.yml
+@@ -23,2 +23,2 @@ jobs:
+-      PORT_REV: 4c5e8daf145bb95cf51e7c39ba7df6243b5cfd88
+-      LINUX_REV: 292ac9b693fa0ccb541abb54c60a8507507ce364
++      PORT_REV: 32b89a3705814aaebb60d6f061794daf8e3a3e02
++      LINUX_REV: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+@@ -40 +40 @@ jobs:
+-          git clone --depth=1 --single-branch --branch v7.4-rc6 --no-checkout https://github.com/torvalds/linux.git upstream
++          git clone --depth=1 --single-branch --branch v7.4 --no-checkout https://github.com/torvalds/linux.git upstream
+diff --git a/nixos/default.nix b/nixos/default.nix
+index d5bd964e1d10d362c62a481f4119dfeda6aed396..9d040bd66a2668ce1ab2fb0d83489c39fc9fa6ea 100644
+--- a/nixos/default.nix
++++ b/nixos/default.nix
+@@ -6,0 +7,2 @@
++, shioPublicBoard ? null
++, shioM16ModuleData ? null
+@@ -8,0 +11,12 @@ let
++  inactiveBoardData =
++    if shioPublicBoard != null && shioM16ModuleData != null
++    then throw "Select either the historical full board input or the verified M16 module-only data"
++    else if shioM16ModuleData != null then import ./shioos/board-integration/m16-modules.nix {
++      inherit host;
++      moduleData = shioM16ModuleData;
++    }
++    else if shioPublicBoard != null then import ./shioos/board-integration/modules.nix {
++      inherit host;
++      boardDir = shioPublicBoard;
++    }
++    else null;
+@@ -15,0 +30,4 @@ let
++        # Offline driver data only: no /lib/modules registration, service, udev rule or autoload.
++        environment.etc = lib.optionalAttrs (inactiveBoardData != null) {
++          "shio/board-modules".source = inactiveBoardData;
++        };

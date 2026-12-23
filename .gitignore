@@ -1,0 +1,13 @@
+/result
+/result-*
+/out/
+/build/
+__pycache__/
+*.py[cod]
+*.ext4
+*.img
+*.qcow2
+*.zst
+.env
+.env.*
+*.pem

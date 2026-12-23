@@ -1,2 +1,23 @@
 # ShioOS
-ShioOS 系统镜像：发布、校验与下载
+为 AI 汐设计的原生 Linux 系统实验：在 NixOS 上给她一个能观察、写入并运行应用的本地环境。荣耀平板 MagicPad3 Pro / YLP-W00 是长期移植目标。**这里的系统验证来自通用 ARM64 虚拟机，不是可刷入这台平板的 ROM。**
+
+## 现在能用什么？
+- **M19，已验收的 ARM64 stage-2 根文件系统**：NixOS + Denial 桌面 + 原只读 shioctl。B 版带 36 个公开板级模块作为不加载的数据。原始 ext4 为 2,677,014,528 字节，SHA-256 `f4efbe374f20649869f0eb97419d4f0200eabfa476dbd1d53c61b936903c80fb`。后来恢复出的同一代次 ext4 为 `2625a838…`，字节与历史盘不同；[完整双摘要](docs/versions.json)。它不是含平板启动链的烧录镜像，本源码树不含该二进制。
+- **M20，新增可选本地动作**：AI 可以创建和按版本修改笔记、运行两种固定任务（GNU sort/wc）、启停本会话启动的索引应用。实际普通用户测试从 40 字节的三行待办写起，排序去重后写回 27 字节；同一进程看见新版本，计词 4，停止返回 0。[动作工具及约束](nixos/shioos/actions/README.md)
+- **公开版进一步收紧了同名 systemd 用户单元**：只能查状态，不替用户启停未验证来源的单元；汐自己启动的预览进程仍可正常启停。动作默认关闭，不监听网络，也不存在不经确认的任意 Root shell。**M20 不是已写入 M19 根盘的更新。**
+
+## 先试用户空间，不要刷平板
+在普通 Linux 用户下运行（Python 3.10+、GNU coreutils、systemctl 可执行文件；不用 sudo）：
+```sh
+python3 -IB nixos/shioos/actions/tests/run.py
+```
+临时笔记会自动清理，测试不会启停宿主系统服务。有 Nix 时可构建原生软件包并测真正的安装入口：
+```sh
+pkg=$(nix-build --no-out-link nixos/shioos/actions/native.nix --arg ownerUid "$(id -u)")
+SHIO_TEST_ENTRY="$pkg/bin/shioctl-actions" python3 -IB nixos/shioos/actions/tests/test_m20_stdio.py
+```
+
+## 源码与系统构建
+- [系统/桌面/AI 的实际源码](nixos/shioos/) · [公开板级集成与校验](nixos/shioos/board-integration/) · [M19 存储及验证工具](nixos/shioos/tests/m19/)
+- [如何从固定的公开基线组装 M19 / 当前完整源码](docs/reproduce.md) · [版本与验收范围](docs/versions.json) · [许可和来源](LICENSE.md)
+- 不含真实用户会话、账号、真机原始备份、设备唯一标识、私有板级固件/校准或刷写工具。设备引导、恢复、显示和触控均需单独验证。公开的 Linux 板级实现来自 [ydog0654/honor-ylp-linux](https://github.com/ydog0654/honor-ylp-linux)，ShioOS 并不代表上游或荣耀。

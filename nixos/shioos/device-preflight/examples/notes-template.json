@@ -1,0 +1,5 @@
+{
+  "schema":"shioos.observations.v1",
+  "settings_screen":{"model":"unknown","magic_os":"unknown","android_release":"unknown","display_build":"unknown","kernel_short":"unknown","security_patch":"unknown"},
+  "observations":{"android_adb_peer":"not-tested","recovery_screen":"not-tested","safe_mode_screen":"not-tested","fastbootd_screen":"not-tested","fastbootd_peer":"not-tested","bootloader_screen":"not-tested","upgrade_screen":"not-tested","startup_notice":"not-tested","temporary_linux_start":"not-tested","full_factory_recovery":"not-tested"}
+}

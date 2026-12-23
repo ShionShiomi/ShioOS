@@ -1,0 +1,158 @@
+{
+  "dependency_table": {
+    "kernel/crypto/aead.ko": [],
+    "kernel/crypto/aes.ko": [
+      "kernel/crypto/crypto_skcipher.ko"
+    ],
+    "kernel/crypto/ccm.ko": [
+      "kernel/crypto/aead.ko",
+      "kernel/crypto/crypto_skcipher.ko"
+    ],
+    "kernel/crypto/crypto_skcipher.ko": [],
+    "kernel/crypto/ctr.ko": [
+      "kernel/crypto/crypto_skcipher.ko"
+    ],
+    "kernel/crypto/ecb.ko": [
+      "kernel/crypto/crypto_skcipher.ko"
+    ],
+    "kernel/crypto/ecc.ko": [],
+    "kernel/crypto/ecdh_generic.ko": [
+      "kernel/crypto/ecc.ko",
+      "kernel/crypto/kpp.ko"
+    ],
+    "kernel/crypto/gcm.ko": [
+      "kernel/crypto/aead.ko",
+      "kernel/crypto/crypto_skcipher.ko"
+    ],
+    "kernel/crypto/kpp.ko": [],
+    "kernel/crypto/sha256.ko": [],
+    "kernel/drivers/bluetooth/btqca.ko": [
+      "kernel/net/bluetooth/bluetooth.ko",
+      "kernel/crypto/ecdh_generic.ko",
+      "kernel/crypto/ecc.ko",
+      "kernel/crypto/kpp.ko"
+    ],
+    "kernel/drivers/bluetooth/hci_uart.ko": [
+      "kernel/drivers/bluetooth/btqca.ko",
+      "kernel/net/bluetooth/bluetooth.ko",
+      "kernel/crypto/ecdh_generic.ko",
+      "kernel/crypto/ecc.ko",
+      "kernel/crypto/kpp.ko"
+    ],
+    "kernel/drivers/bus/mhi/host/mhi.ko": [],
+    "kernel/drivers/hid/hid-multitouch.ko": [],
+    "kernel/drivers/hid/uhid.ko": [],
+    "kernel/drivers/iio/accel/ylp-qsh/ylp_qsh.ko": [],
+    "kernel/drivers/input/touchscreen/ylp-t174/ylp_t174.ko": [],
+    "kernel/drivers/misc/fastrpc.ko": [],
+    "kernel/drivers/net/wireless/ath/ath12k/ath12k.ko": [
+      "kernel/drivers/bus/mhi/host/mhi.ko",
+      "kernel/net/mac80211/mac80211.ko",
+      "kernel/lib/crypto/libarc4.ko",
+      "kernel/net/wireless/cfg80211.ko",
+      "kernel/crypto/aead.ko",
+      "kernel/crypto/crypto_skcipher.ko"
+    ],
+    "kernel/drivers/net/wireless/ath/ath12k/wifi7/ath12k_wifi7.ko": [
+      "kernel/drivers/net/wireless/ath/ath12k/ath12k.ko",
+      "kernel/drivers/bus/mhi/host/mhi.ko",
+      "kernel/net/mac80211/mac80211.ko",
+      "kernel/lib/crypto/libarc4.ko",
+      "kernel/net/wireless/cfg80211.ko",
+      "kernel/crypto/aead.ko",
+      "kernel/crypto/crypto_skcipher.ko"
+    ],
+    "kernel/drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.ko": [],
+    "kernel/drivers/phy/qualcomm/phy-qcom-qmp-pcie.ko": [],
+    "kernel/drivers/pinctrl/qcom/pinctrl-spmi-gpio.ko": [],
+    "kernel/drivers/pinctrl/qcom/pinctrl-spmi-mpp.ko": [],
+    "kernel/drivers/power/sequencing/pwrseq-qcom-wcn.ko": [],
+    "kernel/drivers/power/sequencing/pwrseq-ylp-wcn7861.ko": [],
+    "kernel/drivers/spi/spi-geni-qcom.ko": [],
+    "kernel/drivers/tty/serial/qcom_geni_serial.ko": [],
+    "kernel/lib/crypto/libarc4.ko": [],
+    "kernel/net/bluetooth/bluetooth.ko": [
+      "kernel/crypto/ecdh_generic.ko",
+      "kernel/crypto/ecc.ko",
+      "kernel/crypto/kpp.ko"
+    ],
+    "kernel/net/mac80211/mac80211.ko": [
+      "kernel/lib/crypto/libarc4.ko",
+      "kernel/net/wireless/cfg80211.ko",
+      "kernel/crypto/aead.ko",
+      "kernel/crypto/crypto_skcipher.ko"
+    ],
+    "kernel/net/qrtr/qrtr-mhi.ko": [
+      "kernel/drivers/bus/mhi/host/mhi.ko"
+    ],
+    "kernel/net/wireless/cfg80211.ko": [],
+    "updates/crc-itu-t.ko": [],
+    "updates/ylp-oem.ko": [
+      "updates/crc-itu-t.ko"
+    ]
+  },
+  "indices": {
+    "modules.alias": {
+      "bytes": 25212,
+      "sha256": "d102e7342f5182b6675028de371f546fe0583b22d6362fb1fcd4babf8c741e7a"
+    },
+    "modules.alias.bin": {
+      "bytes": 26826,
+      "sha256": "053e917c472dba81d9d1767c2e8b030986494cd854533a2d68f27c1f43e3b216"
+    },
+    "modules.builtin": {
+      "bytes": 10634,
+      "sha256": "800ba7629caea705ce7d453d1621191a79573b59d675b2a75eb4fdbe32621310"
+    },
+    "modules.builtin.alias.bin": {
+      "bytes": 56578,
+      "sha256": "276806a712fcb2681be81de2d328573ce5e59913e1abde61813f90799627294d"
+    },
+    "modules.builtin.bin": {
+      "bytes": 11573,
+      "sha256": "358b8b59a226c7f0d67d882930690aefd2665b0b06adcfd643587a345e79ae57"
+    },
+    "modules.builtin.modinfo": {
+      "bytes": 125929,
+      "sha256": "86ad73395f4916403cbde34a7462ea8504250711128f796753a9b6c4dbdabe31"
+    },
+    "modules.dep": {
+      "bytes": 2434,
+      "sha256": "c0207006d2236b09f62a032f1b5ec87da14164d955cee2920cd1b30ae5477747"
+    },
+    "modules.dep.bin": {
+      "bytes": 3805,
+      "sha256": "c7ba1254e30385712091b3e4f731be4a380d457a97df3da7fa58472bf62ef85a"
+    },
+    "modules.devname": {
+      "bytes": 70,
+      "sha256": "d44eb9c0d5d2a0d5d0fa19b221e7ea0a9eb99e89861381e440b855f3c1534ddd"
+    },
+    "modules.order": {
+      "bytes": 1202,
+      "sha256": "00ced1215d300f0950a316d70f2a1d140ab006ddb05be1582efb6ec71c64a02a"
+    },
+    "modules.softdep": {
+      "bytes": 55,
+      "sha256": "ac2de753255c506934be29e69261f1485f51ee9cf9c2bf467bcc0c4cf95f8713"
+    },
+    "modules.symbols": {
+      "bytes": 30606,
+      "sha256": "22e34132b3de6a970e50c21c77af517bc9ceacade43173e30a69e6d461f358e5"
+    },
+    "modules.symbols.bin": {
+      "bytes": 35579,
+      "sha256": "f8cce8d07967b018ebb7cb544d04ead9aa8667eee3d45f01dec53db3c9201943"
+    },
+    "modules.weakdep": {
+      "bytes": 55,
+      "sha256": "a1fffe1059d8150b5d402b3f284f507025a8d4b5881810cb17b3fda8b8ab9304"
+    }
+  },
+  "module_source_lock_sha256": "705665eb21ab76af993c12c31c7b3afbc66975cf1a962286700dcea753f0c90f",
+  "release": "7.4.0-ylp-preview",
+  "schema": "shioos.m17.m16-inactive-module-contract.v1",
+  "source_candidate_record_sha256": "b630e11dff378a09c5bb938c5adfa9a20dfc781f0d1f310920e7ae75976371c7",
+  "source_index_record_sha256": "f8ae2d4f00d020bcd1d15784209c6636d88ffb3bc495132ec6d04b38b99b6dd0",
+  "upstream": "911e9d3f1aacd0346c3b9f434fb3d64266c3364e"
+}
