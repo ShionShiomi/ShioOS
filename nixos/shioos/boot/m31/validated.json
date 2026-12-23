@@ -1,0 +1,19 @@
+{
+  "archive_members": 3,
+  "archive_sha256": "6d4e89e7a9983789d4d92ce4f3cace48e0731809b3d5210119a699413f3ccddf",
+  "first_page_mapped": false,
+  "hardware_mapped": false,
+  "linked_bytes_exact": true,
+  "observed_calls": {
+    "__wrap_fdt_path_offset": 16,
+    "check_path": 2,
+    "lists_driver_lookup_name": 2,
+    "ylp_icc_prepare": 1,
+    "ylp_resolve_resources": 1,
+    "ylp_suppliers_prepare": 1
+  },
+  "relocations_verified": 3427,
+  "resolver": 0,
+  "suppliers_prepare": 0,
+  "zero_bss_bytes": 396064
+}
