@@ -1,0 +1,9 @@
+{
+  "bytes": 502188857,
+  "sha256": "043a0f2ff935e3f7212f52c8989691d5836e1730a27bcd03d3c58517d725ec2c",
+  "components_verified": 3,
+  "raw_root_stream_verified": true,
+  "root_dependency_matches": true,
+  "flashable": false,
+  "hardware_boot_tested": false
+}
