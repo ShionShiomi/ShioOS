@@ -1,0 +1,12 @@
+{
+  "YLP_product_overlay_applied": 6,
+  "compiled_driver_compatibles": [
+    "qcom,kaanapali-gcc"
+  ],
+  "composed_stock_matches": 0,
+  "public_base_matches": true,
+  "scope": "exact compatible membership, not running tree selection, silicon/clock equivalence or probe",
+  "stock_base_count": 8,
+  "stock_base_matches": 0,
+  "unresolved_overlay_compositions": 2
+}

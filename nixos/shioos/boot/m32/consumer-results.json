@@ -1,0 +1,22 @@
+{
+  "arm64_kernel_objects_decoded": {
+    "generic": {
+      "members": 20,
+      "top_level_init_entries": 1,
+      "trailers": 1
+    },
+    "independent_lz4_outputs_match": true,
+    "malformed_cases_rejected": 2,
+    "standard_concatenation_equals_both_outputs": true,
+    "vendor_platform": {
+      "members": 768,
+      "top_level_init_entries": 0,
+      "trailers": 1
+    }
+  },
+  "linux_XBC_parser": {
+    "plain_and_synthetic_initrd_trailer_match": true,
+    "vendor_payload_bytes": 306
+  },
+  "scope": "user-mode isolated decoder and host XBC parser; no kernel boot or tablet access"
+}

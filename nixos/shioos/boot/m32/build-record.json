@@ -1,0 +1,41 @@
+{
+  "board": "911e9d3f1aacd0346c3b9f434fb3d64266c3364e",
+  "compiler": "Debian clang 21.1.8-3~bpo13+2",
+  "hardware_boot": "not tested",
+  "kernel_archive_sha256": "59e4a4492710120c2bbbb4308a230137d40e5c3addfda656ef443153f02c5db6",
+  "kernel_release": "7.4.0-ylp-preview",
+  "linked_symbols": [
+    "LZ4_decompress_safe",
+    "gcc_kaanapali_probe",
+    "unlz4",
+    "xbc_init"
+  ],
+  "linux_commit_in_board_manifest": "87b69755cfd30f028f8f8822a7f1ea88036f7d88",
+  "products": {
+    "Image": {
+      "bytes": 24408576,
+      "sha256": "baec186bb7cbb79abcfedc0579895796822ae040ca905b20517dd00d4d897a88"
+    },
+    "base-DTB": {
+      "bytes": 118518,
+      "sha256": "2a83629b064d91b282bcf8fc582b8143200bc7a28969ab255146a4a94a2ff138"
+    },
+    "decompress_unlz4.o": {
+      "bytes": 2776,
+      "sha256": "19929eeaf6dd6b6171a0c7a494f0c36e27de0ef2e59d277478fd2d0d1baef7cb"
+    },
+    "gcc-kaanapali.o": {
+      "bytes": 95216,
+      "sha256": "e5fba8769649c3162772d913a392bbd1fbd3a651059db31f14220b74a62d29f1"
+    },
+    "kernel.config": {
+      "bytes": 183218,
+      "sha256": "500f183f4a6f0689628c354630e896e90c34f53eb654a2e5797ee4f07e824087"
+    },
+    "lz4_decompress.o": {
+      "bytes": 14304,
+      "sha256": "99c1131147d476e679cfc116b557f4e62c4154f51eff69f3790908acd6821d98"
+    }
+  },
+  "upstream_DTB_wiring_check": "base and temporary dual-radio wiring verified"
+}

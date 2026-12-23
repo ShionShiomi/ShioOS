@@ -1,0 +1,74 @@
+{
+  "boot_v4_contains_ramdisk": false,
+  "init_boot_generic_ramdisk": {
+    "bytes": 2544369,
+    "codec": "LZ4 legacy"
+  },
+  "new_board_kernel": {
+    "arm64_direct_branch_file_backed": true,
+    "config": {
+      "BLK_DEV_INITRD": true,
+      "BOOT_CONFIG": true,
+      "BOOT_CONFIG_EMBED": false,
+      "BOOT_CONFIG_FORCE": false,
+      "EFI_STUB": true,
+      "RD_LZ4": true
+    },
+    "file_bytes": 24408576,
+    "flags": 10,
+    "pe_application": "EFI",
+    "pe_loader_entry_file_backed": true,
+    "pe_machine": "AArch64",
+    "runtime_bytes": 26804224,
+    "text_offset": 0
+  },
+  "previous_board_kernel": {
+    "arm64_direct_branch_file_backed": true,
+    "config": {
+      "BLK_DEV_INITRD": true,
+      "BOOT_CONFIG": false,
+      "BOOT_CONFIG_EMBED": false,
+      "BOOT_CONFIG_FORCE": false,
+      "EFI_STUB": true,
+      "RD_LZ4": false
+    },
+    "file_bytes": 24343040,
+    "flags": 10,
+    "pe_application": "EFI",
+    "pe_loader_entry_file_backed": true,
+    "pe_machine": "AArch64",
+    "runtime_bytes": 26738688,
+    "text_offset": 0
+  },
+  "public_linux_dtb_root_qcom_id_props": [],
+  "scope": "root-after slot A backups; not active slot B, hardware execution, trust evaluation or installability",
+  "stock": {
+    "arm64_direct_branch_file_backed": true,
+    "config": {
+      "BLK_DEV_INITRD": true,
+      "BOOT_CONFIG": true,
+      "BOOT_CONFIG_EMBED": false,
+      "BOOT_CONFIG_FORCE": false,
+      "EFI_STUB": true,
+      "RD_LZ4": true
+    },
+    "file_bytes": 39881216,
+    "flags": 10,
+    "pe_application": "EFI",
+    "pe_loader_entry_file_backed": true,
+    "pe_machine": "AArch64",
+    "runtime_bytes": 40632320,
+    "text_offset": 0
+  },
+  "vendor_base_dtb_count": 8,
+  "vendor_base_with_both_qcom_id_props": 8,
+  "vendor_bootconfig_payload_bytes": 306,
+  "vendor_cmdline_requests_bootconfig": true,
+  "vendor_platform_ramdisks": [
+    {
+      "bytes": 25551314,
+      "codec": "LZ4 legacy",
+      "table_type": 1
+    }
+  ]
+}
