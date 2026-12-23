@@ -4,7 +4,7 @@
 assert builtins.isInt ownerUid && ownerUid > 0 && ownerUid < 4294967295;
 stdenvNoCC.mkDerivation {
   pname = "shioctl-actions";
-  version = "0.1.0";
+  version = "0.2.0";
   dontUnpack = true;
   dontFixup = true;
   strictDeps = true;
@@ -28,7 +28,7 @@ stdenvNoCC.mkDerivation {
     chmod 0444 "$out/libexec/shio-actions/config.json"
     ${lib.concatMapStringsSep "\n" (name: ''
       install -m444 ${./. + "/${name}"} "$out/libexec/shio-actions/${name}"
-    '') [ "runtime.py" "paths.py" "index_worker.py" "store.py" "processes.py" "user_service.py" ]}
+    '') [ "runtime.py" "paths.py" "index_worker.py" "store.py" "processes.py" "user_service.py" "workspace.py" "workspace_mcp.py" "workspace_worker.py" ]}
     runHook postInstall
   '';
   meta = {

@@ -24,6 +24,8 @@ ACTIONS = frozenset({
     "write","read","list","run","app.start","app.stop","app.status",
     "create","edit","index","get","put","notebook.list","notebook.read",
     "notebook.create","notebook.edit",
+    "workspace.info","workspace.list","workspace.read","workspace.create","workspace.mkdir",
+    "workspace.task","workspace.watch.start","workspace.watch.status","workspace.watch.stop",
 })
 POST = frozenset({"ok","denied","error","conflict","invalid","quota","unavailable"})
 LOCK = ".lock"

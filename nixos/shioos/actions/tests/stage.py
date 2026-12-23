@@ -20,7 +20,7 @@ def stage(out, uid, readiness=False):
         (b / dest.name).symlink_to(Path("..") / "libexec" / dest.parent.name / dest.name)
     if readiness:
         shutil.copyfile(src.parent / "ylp_readiness.py", obsdir / "ylp_readiness.py")
-    for f in ("runtime.py", "paths.py", "index_worker.py", "store.py", "processes.py", "user_service.py"):
+    for f in ("runtime.py", "paths.py", "index_worker.py", "store.py", "processes.py", "user_service.py", "workspace.py", "workspace_mcp.py", "workspace_worker.py"):
         dest = action / f
         shutil.copyfile(src / f, dest)
         dest.chmod(0o444)

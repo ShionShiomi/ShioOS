@@ -5,10 +5,20 @@
     sha256 = "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=";
   }
 , system ? builtins.currentSystem
+, buildSystem ? builtins.currentSystem
 , ownerUid
 , withYlpReadiness ? false
 }:
 let
   pkgs = import nixpkgs { inherit system; };
-  observer = pkgs.callPackage ../package.nix { inherit withYlpReadiness; };
-in pkgs.callPackage ./package.nix { inherit observer ownerUid; }
+  builder = import nixpkgs { system = buildSystem; };
+  # Text-only result: don't run a target binary while packaging, but record
+  # the target Python, coreutils and systemd as the actual runtime closure.
+  observer = builder.callPackage ../package.nix {
+    inherit (pkgs) python3;
+    inherit withYlpReadiness;
+  };
+in builder.callPackage ./package.nix {
+  inherit (pkgs) python3 coreutils systemd;
+  inherit observer ownerUid;
+}

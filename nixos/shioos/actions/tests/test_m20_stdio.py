@@ -15,8 +15,8 @@ ENTRY=os.environ.get("SHIO_TEST_ENTRY","")
 def sha(t):return hashlib.sha256(t.encode("utf-8")).hexdigest()
 
 class Server:
-    def __init__(self,env):
-        self.p=subprocess.Popen([ENTRY,"mcp"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
+    def __init__(self,env,args=("mcp",)):
+        self.p=subprocess.Popen([ENTRY,*args],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
                                 env=env,bufsize=0)
         self.buf=b"";self.n=0
     def send(self,req):

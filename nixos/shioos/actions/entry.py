@@ -2,6 +2,7 @@
 import contextlib
 import importlib.util
 import json
+import os
 import secrets
 import sys
 from pathlib import Path
@@ -13,15 +14,17 @@ spec.loader.exec_module(rt)
 
 
 class Server:
-    def __init__(self, observer, actions):
+    def __init__(self, observer, actions, scoped=None):
         self.o = observer
         self.original = observer.Server(observer.readiness_helper())
         self.actions = actions
+        self.scoped = scoped
+        self.names = rt.NAMES | (scoped.names if scoped is not None else set())
 
     def handle(self, req):
         p = req.get("params", {}) if type(req) is dict else None
         is_action = (type(req) is dict and req.get("method") == "tools/call" and type(p) is dict
-                     and type(p.get("name")) is str and p["name"] in rt.NAMES)
+                     and type(p.get("name")) is str and p["name"] in self.names)
         if is_action:
             # Reuse original session/notification/ID gates before an action can run.
             gate = self.original.handle({**req, "method": "tools/list", "params": {}})
@@ -29,17 +32,20 @@ class Server:
                 return gate
             if set(p) - {"name", "arguments", "_meta"} or not isinstance(p.get("arguments", {}), dict):
                 return self.o.fail(req["id"], -32602, "Invalid params")
-            result = self.actions.call(p["name"], p.get("arguments", {}))
+            target = self.scoped if self.scoped is not None and p["name"] in self.scoped.names else self.actions
+            result = target.call(p["name"], p.get("arguments", {}))
             return {"jsonrpc": "2.0", "id": req["id"], "result": {
                 "structuredContent": result, "isError": not result["ok"],
                 "content": [{"type": "text", "text": self.o.dump(result)}]}}
         result = self.original.handle(req)
         if result is not None and "result" in result:
             if req["method"] == "initialize":
-                result["result"].update(serverInfo={"name": "shioctl-actions", "version": "0.1.0"},
+                result["result"].update(serverInfo={"name": "shioctl-actions", "version": "0.2.0"},
                     instructions="Local observers plus explicitly enabled workspace actions; tool booleans and readbacks distinguish attempted actions from verified effects.")
             elif req["method"] == "tools/list":
                 result["result"]["tools"].extend(rt.DEFS)
+                if self.scoped is not None:
+                    result["result"]["tools"].extend(self.scoped.definition)
         return result
 
 
@@ -67,7 +73,9 @@ def serve(observer, server):
 
 
 def main(args):
-    if not (args in (["mcp"], ["audit-status"], ["worker-user"]) or
+    workspace_requested = (len(args) in (3, 4) and args[0] == "mcp-workspace"
+                           and args[2] in ("read", "create") and (len(args) == 3 or args[3] == "--watch"))
+    if not (workspace_requested or args in (["mcp"], ["audit-status"], ["worker-user"]) or
             len(args) == 2 and args[0] in ("inspect", "acknowledge-reviewed")):
         print(json.dumps({"ok": False, "error": "usage"}))
         return 2
@@ -77,10 +85,19 @@ def main(args):
         worker = rt.load("worker", HERE / "index_worker.py")
         return worker.run(root, "service", secrets.token_hex(16))
     with rt.path_api.exclusive(root):
-        if args == ["mcp"]:
+        if args == ["mcp"] or workspace_requested:
             observer = rt.load("observer", cfg["observer"])
-            with contextlib.closing(rt.Actions(root, cfg)) as actions:
-                serve(observer, Server(observer, actions))
+            with contextlib.ExitStack() as stack:
+                actions = stack.enter_context(contextlib.closing(rt.Actions(root, cfg)))
+                scoped = None
+                if workspace_requested:
+                    os.umask(0o077)
+                    ext = rt.load("workspace_mcp", HERE / "workspace_mcp.py")
+                    try:
+                        scoped = stack.enter_context(contextlib.closing(ext.Adapter(rt, actions, cfg, args[1], args[2], len(args) == 4)))
+                    except ext.ws.Issue as exc:
+                        raise rt.path_api.Boundary(exc.code) from None
+                serve(observer, Server(observer, actions, scoped))
             return 0
         with rt.files.Store(root / "notes") as notes:
             if args == ["audit-status"]:
@@ -104,5 +121,5 @@ if __name__ == "__main__":
         if isinstance(exc, rt.path_api.Boundary):
             code = str(exc)
         print(json.dumps({"ok": False, "error": code or "local_action_unavailable"}),
-              file=sys.stderr if sys.argv[1:] == ["mcp"] else sys.stdout)
+              file=sys.stderr if sys.argv[1:2] in (["mcp"], ["mcp-workspace"]) else sys.stdout)
         sys.exit(3)
