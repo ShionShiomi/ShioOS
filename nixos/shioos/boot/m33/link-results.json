@@ -1,0 +1,17 @@
+{
+  "checked_object_sha256": "6ea476e1c05438ec472c2f0abbfc6af4c812b7563cbdfa518550393b90417f31",
+  "config_sha256": "05c3cd80a488b999c5c42104e3f1d014359f400f6b67619c2e3ad7a01c867ada",
+  "embedded_DTB_sha256": "2a83629b064d91b282bcf8fc582b8143200bc7a28969ab255146a4a94a2ff138",
+  "embedded_public_DTB_matches_both_ELF_and_Image": true,
+  "image_bytes": 24539648,
+  "image_sha256": "b5a03127d25e5d9c60dad0155072123d75ad4a9d34e5183f81fe7dbd5dc2288e",
+  "linked_ARM64_calls_verified": [
+    "setup_machine_fdt -> shio_ylp_prepare_fdt",
+    "shio_ylp_prepare_fdt -> shio_ylp_compose_checked",
+    "shio_ylp_compose_checked -> fdt_check_full"
+  ],
+  "persistent_buffer_bytes": 2097152,
+  "persistent_buffer_section": ".bss",
+  "real_board_boot": "not performed",
+  "required_runtime_bytes_in_ARM64_header": 29032448
+}

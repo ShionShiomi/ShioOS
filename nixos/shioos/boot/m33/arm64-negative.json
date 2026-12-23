@@ -1,0 +1,19 @@
+{
+  "scope": "unmodified AArch64 Kbuild composer and libfdt objects, user-mode memory only",
+  "stock_base_results": [
+    -15,
+    -15,
+    -15,
+    -15,
+    -15,
+    -15,
+    -15,
+    -15
+  ],
+  "public_base_and_malformed_results": [
+    -15,
+    -8,
+    -8
+  ],
+  "results_all_rejected": true
+}

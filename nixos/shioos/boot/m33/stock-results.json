@@ -1,0 +1,66 @@
+{
+  "common_unchanged_clock_ids": [
+    "bus_aggr_clk"
+  ],
+  "composed_stock_rejections": [
+    -15,
+    -15,
+    -15,
+    -15,
+    -15,
+    -15
+  ],
+  "gcc_clock_ids_stock_vs_mainline": {
+    "core_clk": [
+      155,
+      146
+    ],
+    "core_clk_unipro": [
+      170,
+      158
+    ],
+    "iface_clk": [
+      154,
+      145
+    ],
+    "rx_lane0_sync_clk": [
+      164,
+      152
+    ],
+    "rx_lane1_sync_clk": [
+      166,
+      154
+    ],
+    "tx_lane0_sync_clk": [
+      168,
+      156
+    ]
+  },
+  "gcc_window_and_cell_widths_equal": true,
+  "no_candidate_output": true,
+  "original_inputs_unchanged": true,
+  "public_ufs_gcc_reset_id": 25,
+  "runtime_positive_case": "not available",
+  "source": "owner A slot static snapshots (not runtime attestation)",
+  "stock_only_named_gcc_clock": [
+    "core_clk_ice"
+  ],
+  "stock_rejections": [
+    -15,
+    -15,
+    -15,
+    -15,
+    -15,
+    -15,
+    -15,
+    -15
+  ],
+  "stock_ufs_gcc_reset_id": null,
+  "truncation_bad_magic_and_public_base_negative": [
+    -8,
+    -8,
+    -15
+  ],
+  "ufs_power_domain_same_numeric_id": true,
+  "unresolved_overlay": 2
+}
