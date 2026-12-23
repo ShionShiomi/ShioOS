@@ -72,3 +72,5 @@ replacement permanently, build a new stage-2 root, register the new Nix
 output/closure and update its GC root and stable executable link together.
 Do not flash either the NAR or the ext4. Rebuilding the full disk, booting an
 HONOR tablet and rendering a graphical desktop are not part of this check.
+
+The separate [M28 installed root disk](stage2/README.md) has now also passed its own complete guest test from the installed entry point. The M26 disk remains unchanged.

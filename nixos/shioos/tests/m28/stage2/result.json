@@ -1,0 +1,95 @@
+{
+  "board_boot_tested": false,
+  "build": {
+    "base": "2625a838e814d74ee8bee7857c38dfb3f39b7f1a87e6cb345f422a07b5a2bf4d",
+    "board_boot_image": false,
+    "closure_paths": 81,
+    "new_store_outputs": 1,
+    "package": "/nix/store/68g78bby5y2m9agwc2rvi3j5phmqkma1-shioctl-actions-0.2.0",
+    "sha256": "069413d0b681960bd24c0693eba78163970fe95f4ebc898fe52a6ebdfb631f17",
+    "size": 2677014528
+  },
+  "compressed_bytes": 492633307,
+  "compressed_name": "ShioOS-M28-aarch64-stage2-fixed-actions-NOT-FOR-FLASH.ext4.zst",
+  "compressed_roundtrip_sha256_matches_raw": true,
+  "compressed_sha256": "907ee0a699ebba0173b98cab4a9d54f18185d8ba0048c508fc38e4afb3e35616",
+  "disk_package_and_mode_readback": true,
+  "e2fsck_readonly": true,
+  "first_eight_end_to_end_ms": [
+    [
+      0,
+      "sort-unique-lines",
+      630
+    ],
+    [
+      0,
+      "count-text",
+      540
+    ],
+    [
+      1,
+      "sort-unique-lines",
+      579
+    ],
+    [
+      1,
+      "count-text",
+      935
+    ],
+    [
+      2,
+      "sort-unique-lines",
+      547
+    ],
+    [
+      2,
+      "count-text",
+      666
+    ],
+    [
+      3,
+      "sort-unique-lines",
+      515
+    ],
+    [
+      3,
+      "count-text",
+      494
+    ]
+  ],
+  "generic_vm_only": true,
+  "guest_checks": {
+    "board_boot": false,
+    "graphical_session_tested": false,
+    "poweroff": true,
+    "probe": {
+      "architecture": "aarch64",
+      "caps": 0,
+      "counts": {
+        "bytes": 22,
+        "newline_count": 3,
+        "word_count": 4
+      },
+      "default_grant": false,
+      "files_seen": 2,
+      "overwrite_denied": true,
+      "path_escape_denied": true,
+      "read_denied_write": true,
+      "retained_denial": true,
+      "sort": "apple green\npear\n",
+      "uid": 1000,
+      "watcher_revision_changed": true
+    },
+    "qemu_only": true,
+    "root_sha256": "069413d0b681960bd24c0693eba78163970fe95f4ebc898fe52a6ebdfb631f17",
+    "stage2": true
+  },
+  "guest_package_from_root_device": true,
+  "guest_package_path": "/opt/shioos/bin/shioctl-actions",
+  "installed_nar_sha256": "da50d78bbd610094d8855cfb0e7f0873f5f3037102cf17795767c163f98cdc07",
+  "nix_registration_verified": true,
+  "no_package_on_test_sidecar": true,
+  "reproduced_bytewise_independent_2nd_build": false,
+  "total_gnu_sort_passed": 5,
+  "total_gnu_wc_passed": 5
+}
