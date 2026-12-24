@@ -1,0 +1,56 @@
+{
+  "source": "owner pre-unlock backup; identifiers omitted",
+  "checks": [
+    {
+      "lu": 0,
+      "primary_and_backup_gpt_crc": true,
+      "mbr": true,
+      "geometry": true,
+      "used": 65,
+      "unique_nonoverlap": true
+    },
+    {
+      "lu": 1,
+      "primary_and_backup_gpt_crc": true,
+      "mbr": true,
+      "geometry": true,
+      "used": 10,
+      "unique_nonoverlap": true
+    },
+    {
+      "lu": 2,
+      "primary_and_backup_gpt_crc": true,
+      "mbr": true,
+      "geometry": true,
+      "used": 10,
+      "unique_nonoverlap": true
+    },
+    {
+      "lu": 3,
+      "primary_and_backup_gpt_crc": true,
+      "mbr": true,
+      "geometry": true,
+      "used": 3,
+      "unique_nonoverlap": true
+    },
+    {
+      "lu": 4,
+      "primary_and_backup_gpt_crc": true,
+      "mbr": true,
+      "geometry": true,
+      "used": 98,
+      "unique_nonoverlap": true
+    },
+    {
+      "lu": 5,
+      "primary_and_backup_gpt_crc": true,
+      "mbr": true,
+      "geometry": true,
+      "used": 6,
+      "unique_nonoverlap": true
+    }
+  ],
+  "recovery_a_lu": 4,
+  "recovery_a_blocks": 16384,
+  "all_match_owner_gpt_profile": true
+}

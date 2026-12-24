@@ -1,0 +1,34 @@
+{
+  "files": {
+    "Image": {
+      "bytes": 24408576,
+      "sha256": "baec186bb7cbb79abcfedc0579895796822ae040ca905b20517dd00d4d897a88"
+    },
+    "board.dtb": {
+      "bytes": 118518,
+      "sha256": "2a83629b064d91b282bcf8fc582b8143200bc7a28969ab255146a4a94a2ff138"
+    },
+    "cmdline": {
+      "bytes": 79,
+      "sha256": "d2d50c27003dfc4d3fbd8d4fcbef0a612fb1b24b02b2d7f9584a9e2e40db1f55"
+    },
+    "initramfs.cpio.gz": {
+      "bytes": 1018186,
+      "sha256": "af60aefa98039ba8a152dfb2149013cf751588b1c905f52f36afdf770538d31e"
+    }
+  },
+  "fs_uuid": "e8409bcd-3bb7-5a31-ac5f-069b0b23345b",
+  "kernel_header": {
+    "file_bytes": 24408576,
+    "flags": 10,
+    "memory_extent_bytes": 26804224
+  },
+  "purpose": "M32/M41 matched Linux content volume, requires actual recovery_a GPT selection and matching loader; do not flash independently",
+  "raw": {
+    "bytes": 67108864,
+    "file": "ShioOS-M45-M41-boot-volume.ext4",
+    "sha256": "114c89a5e42e4c00d487f5598fd3943cded51085507e0e37dde0fe3d409c108a"
+  },
+  "schema": "shioos-ylp-native-content-v1",
+  "source_archive_sha256": null
+}
