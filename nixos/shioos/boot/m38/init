@@ -1,0 +1,35 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: MIT
+# Native RAM-resident bring-up. No persistent block device is mounted.
+BB=/bin/busybox
+PATH=/bin
+export PATH
+say() {
+    printf '%s\n' "$*"
+    if [ -c /dev/kmsg ]; then printf '<6>shio-ram: %s\n' "$*" >/dev/kmsg 2>/dev/null || :; fi
+    if [ -c /dev/tty1 ]; then printf '%s\n' "$*" >/dev/tty1 2>/dev/null || :; fi
+}
+stop() { say "SHIOOS RAM START STOP: $*"; while :; do "$BB" sleep 60; done; }
+[ "$$" = 1 ] || exit 1
+"$BB" mount -t proc -o nosuid,nodev,noexec proc /proc || stop proc
+"$BB" mount -t sysfs -o nosuid,nodev,noexec sysfs /sys || stop sysfs
+"$BB" mount -t devtmpfs -o nosuid devtmpfs /dev || stop devtmpfs
+"$BB" mount -t tmpfs -o nosuid,nodev,mode=0755 tmpfs /run || stop run
+# Refuse to start a shell if root is not RAM-backed.
+"$BB" awk '$2=="/" && ($3=="rootfs" || $3=="ramfs" || $3=="tmpfs"){ok=1} END{exit !ok}' /proc/mounts || stop non-ram-root
+# The shell is only offered on the local console, never a network endpoint.
+if [ -c /dev/tty1 ]; then "$BB" chvt 1 >/dev/null 2>&1 || :; fi
+say "=================================="
+say "          S H I O O S             "
+say "      NATIVE RAM MODE / M38       "
+say "=================================="
+say "SHIOOS_RAM_READY pid=1 root=memory storage-mounts=none"
+say "Kernel: $("$BB" uname -sr)"
+say "Use shio-status for hardware presence. No network service."
+if [ -c /dev/tty1 ]; then
+    while :; do "$BB" setsid "$BB" cttyhack "$BB" sh -i </dev/tty1 >/dev/tty1 2>&1 || :; "$BB" sleep 2; done
+elif [ -c /dev/console ]; then
+    while :; do "$BB" sh -i </dev/console >/dev/console 2>&1 || :; "$BB" sleep 2; done
+else
+    stop no-local-console
+fi

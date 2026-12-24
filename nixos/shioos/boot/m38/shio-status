@@ -1,0 +1,8 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: MIT
+/bin/busybox uname -sr
+/bin/busybox awk '/^(MemTotal|MemAvailable):/{print}' /proc/meminfo
+for p in /sys/class/drm/card* /sys/class/graphics/fb* /sys/class/input/event* /sys/class/udc/* /sys/block/sd*; do
+    [ -e "$p" ] && printf '%s\n' "$p"
+done
+echo "RAM stage only. No persistent disk is mounted by this init."
