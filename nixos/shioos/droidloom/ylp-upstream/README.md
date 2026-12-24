@@ -14,7 +14,7 @@
 
 如需核查已构建的最终配置：`./check-droidloom.sh /path/to/output/.config`。这是上游要求的内建功能检查，不能用未解析的 config 片段代替。实际 Android 用户空间仍使用 M40 的可选 ARM64 Nix 模块，不包含 GApps。上游文档：[构建配置](https://github.com/ydog0654/honor-ylp-linux/blob/a9e922f4a6a611a9a6dc91bd1eda04f821115592/docs/build.md#droidloom-on-arm64)；[硬件状态](https://github.com/ydog0654/honor-ylp-linux/blob/a9e922f4a6a611a9a6dc91bd1eda04f821115592/docs/hardware.md)。
 
-**边界：** 当前已拉取、锁定并对齐配置，尚未编译此新内核、接入 ShioOS 的 M33 实时 FDT 组合入口、构建完整 Droidloom 根盘或启动 APK。M41 的安装候选及其哈希保持不变，不能把新版上游 Image 直接替换到 M41。
+**边界：** M42 已完整编译新版 ARM64 Image、DTB、67 个匹配模块，最终 38 项上游内建配置通过，M33 实时 FDT 入口、Rust Binder、EROFS、loop 已链接。独立 M42 Droidloom 离线 Nix 运行闭包亦已构建。尚未在平板引导新版内核、启动 Android framework 或 APK。M41 的安装候选及其哈希保持不变，不能把新版上游 Image 直接替换到 M41。
 
 ## ShioOS 标准引导入口版本
 

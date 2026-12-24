@@ -1,0 +1,37 @@
+{
+  "status": "built_offline_not_for_flash",
+  "kernel_release": "7.4.0-ylp-preview",
+  "board_commit": "a9e922f4a6a611a9a6dc91bd1eda04f821115592",
+  "linux_base": "87b69755cfd30f028f8f8822a7f1ea88036f7d88",
+  "upstream_patch_count": 78,
+  "upstream_source_digests": 471,
+  "upstream_required_config_checks": 38,
+  "rust_binder_linked": true,
+  "erofs_linked": true,
+  "loop_linked": true,
+  "m33_fdt_entry_linked": true,
+  "module_count": 67,
+  "all_modules_aarch64_matching_vermagic": true,
+  "physical_boot_verified": false,
+  "droidloom_framework_verified_on_shioos": false,
+  "m41_unchanged": true,
+  "components": {
+    "Image": {
+      "size": 29587968,
+      "sha256": "54b6a336650c3b2638dca55dff90e866825144c6e1a5b4d7cd047889543e096e"
+    },
+    "kaanapali-honor-ylp-w00.dtb": {
+      "size": 118898,
+      "sha256": "a8dd3f09a629b3fbb2d38956f3e96af76399f9d21ac105c467095c6fb65ed8fe"
+    },
+    "kernel.config": {
+      "size": 195426,
+      "sha256": "f8f6e16ea3471016766cf70d354b052a7ae00d9a0e040ed91fc06e1f3cd2faad"
+    }
+  },
+  "archive": {
+    "name": "ShioOS-M42-YLP-Droidloom-kernel-components-NOT-FOR-FLASH.tar.zst",
+    "size": 12642862,
+    "sha256": "8e60dcf3af6bbd2bf1adf033f61e5ab673ccab88924bada83a38b8181521ef17"
+  }
+}
