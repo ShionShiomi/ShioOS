@@ -1,0 +1,16 @@
+--- a/disk/ylp_gpt.c
++++ b/disk/ylp_gpt.c
+@@ -154,6 +154,13 @@
+ 	}
+ 	if (lu == 4 && !out->size)
+ 		return -ENOENT;
++	/* Owner's pre-unlock GPT has 65 LU0 entries; the upstream
++	 * deployed profile has 66. Whole-disk by-name aliases are not
++	 * GPT entries. All entry integrity, uniqueness, extent and
++	 * selected recovery GUID checks above remain mandatory.
++	 */
++	if (lu == 0 && count - base == 65)
++		return 0;
+ 	return count - base == layout[lu].used ? 0 : -EINVAL;
+ }
+ 
