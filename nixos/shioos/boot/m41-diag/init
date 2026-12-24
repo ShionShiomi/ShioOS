@@ -1,0 +1,107 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: MIT
+# Diagnostic only: no persistent writes, no shell exposed on USB.
+B=/bin/busybox
+PATH=/bin
+export PATH
+set -f
+[ "$$" = 1 ] || exit 1
+"$B" mount -t proc -o nosuid,nodev,noexec proc /proc || exit 1
+"$B" mount -t sysfs -o nosuid,nodev,noexec sysfs /sys || exit 1
+"$B" mount -t devtmpfs -o nosuid devtmpfs /dev || exit 1
+"$B" mount -t tmpfs -o size=8m,mode=0755,nosuid,nodev tmpfs /run || exit 1
+LOG=/run/shio-boot.log
+mark() {
+  "$B" printf '%s\n' "$1" >>"$LOG"
+  "$B" printf '<6>ShioOS-M41-DIAG %s\n' "$1" >/dev/kmsg 2>/dev/null || :
+  [ ! -c /dev/tty0 ] || "$B" printf 'ShioOS M41 DIAG: %s\n' "$1" >/dev/tty0 2>/dev/null || :
+}
+gadget() {
+  # Single ACM endpoint, output-only. No ADB, network or login/shell.
+  "$B" mkdir -p /sys/kernel/config
+  "$B" mount -t configfs -o nosuid,nodev,noexec configfs /sys/kernel/config || return 1
+  G=/sys/kernel/config/usb_gadget/shio_m41_diag
+  "$B" mkdir "$G" || return 1
+  echo 0x1d6b >"$G/idVendor" || return 1
+  echo 0x0104 >"$G/idProduct" || return 1
+  echo 0x0200 >"$G/bcdUSB" || return 1
+  "$B" mkdir "$G/strings/0x409" "$G/configs/c.1" "$G/configs/c.1/strings/0x409" "$G/functions/acm.usb0" || return 1
+  echo ShioOS >"$G/strings/0x409/manufacturer" || return 1
+  echo "M41 DIAG $1" >"$G/strings/0x409/product" || return 1
+  echo shio-m41-diag >"$G/strings/0x409/serialnumber" || return 1
+  echo 'Read-only boot report' >"$G/configs/c.1/strings/0x409/configuration" || return 1
+  echo 2 >"$G/configs/c.1/MaxPower" || return 1
+  "$B" ln -s "$G/functions/acm.usb0" "$G/configs/c.1/acm.usb0" || return 1
+  n=0
+  while [ "$n" -lt 30 ]; do
+    count=0; udc=
+    for e in /sys/class/udc/*; do
+      [ -e "$e" ] || continue
+      count=$((count+1)); udc=${e##*/}
+    done
+    [ "$count" -le 1 ] || return 1
+    if [ "$count" = 1 ]; then
+      echo "$udc" >"$G/UDC" || return 1
+      return 0
+    fi
+    "$B" sleep 1
+    n=$((n+1))
+  done
+  return 1
+}
+finish() {
+  mark "$1"
+  gadget "$1" && mark usb-acm-enabled || mark usb-acm-unavailable
+  while :; do
+    if [ -c /dev/ttyGS0 ]; then
+      "$B" timeout 2 "$B" sh -c '/bin/busybox cat /run/shio-boot.log >/dev/ttyGS0' 2>/dev/null || :
+    fi
+    "$B" sleep 3
+  done
+}
+mark pid1-started
+IFS=' ' read -r line </proc/cmdline || finish cmdline-unreadable
+mode=0; fstab=0; gpt=0
+for word in $line; do
+  case "$word" in
+    shio.install=ylp-single-v1) mode=$((mode+1));;
+    fstab=no) fstab=$((fstab+1));;
+    systemd.gpt_auto=0) gpt=$((gpt+1));;
+    shio.*|fstab|fstab=*|rd.fstab|rd.fstab=*|systemd.gpt_auto*|rd.systemd.gpt_auto*|resume=*|mount.usr=*|systemd.mount-extra=*|rd.systemd.mount-extra=*|systemd.swap-extra=*|rd.systemd.swap-extra=*|systemd.run=*) finish cmdline-conflict;;
+  esac
+done
+[ "$mode:$fstab:$gpt" = 1:1:1 ] || finish cmdline-contract-failed
+mark cmdline-ok
+n=0
+while :; do
+  found=0; src=
+  for entry in /sys/class/block/*; do
+    [ -r "$entry/partition" ] && [ -r "$entry/uevent" ] || continue
+    "$B" grep -qx 'PARTNAME=userdata' "$entry/uevent" || continue
+    found=$((found+1))
+    name=${entry##*/}
+    case "$name" in ""|*[!a-zA-Z0-9_-]*) finish device-name-invalid;; esac
+    [ "$("$B" cat "$entry/size")" = 947261440 ] || finish userdata-size-mismatch
+    src=/dev/$name
+  done
+  [ "$found" -le 1 ] || finish userdata-ambiguous
+  if [ "$found" = 1 ] && [ -b "$src" ]; then break; fi
+  [ "$n" -lt 60 ] || finish userdata-not-visible
+  "$B" sleep 1; n=$((n+1))
+done
+[ ! -L "$src" ] || finish indirect-device
+[ "$("$B" blockdev --getsize64 "$src")" = 484997857280 ] || finish userdata-size-mismatch
+mark userdata-visible
+u=$("$B" dd if="$src" bs=1 skip=1128 count=16 2>/dev/null | "$B" od -An -v -tx1 | "$B" tr -d ' \n')
+[ "$u" = 44444444444444448888888888888888 ] || finish root-uuid-mismatch
+magic=$("$B" dd if="$src" bs=1 skip=1080 count=2 2>/dev/null | "$B" od -An -v -tx1 | "$B" tr -d ' \n')
+[ "$magic" = 53ef ] || finish root-magic-mismatch
+mark root-identity-ok
+"$B" mount -t ext4 -o ro,noload,nodev,nosuid,noexec "$src" /newroot || finish root-mount-failed
+TOP=/nix/store/03g549wxqi07rd96r4xv4gy2qd2m342j-nixos-system-ylp-w00-27.05pre-git
+PKG=/nix/store/68g78bby5y2m9agwc2rvi3j5phmqkma1-shioctl-actions-0.2.0
+check() { [ ! -L "$1" ] && [ -f "$1" ] && [ "$("$B" sha256sum "$1" | "$B" cut -d' ' -f1)" = "$2" ]; }
+check "/newroot$TOP/init" fef51411cbafd8256be6cc0cd4e759c90755627653bd7a324bad4c09167d3366 || finish generation-mismatch
+check "/newroot$PKG/libexec/shio-actions/processes.py" 03c9b3899a445d4a3b500b57a552c0fa59d9cab3a8e23dae6ab2b5f106f39f2c || finish ai-marker-mismatch
+"$B" umount /newroot || finish root-unmount-failed
+finish root-verified
