@@ -25,3 +25,5 @@
 ```
 
 fdt_check.c 为 [dtc v1.7.2 原始文件](https://github.com/dgibson/dtc/blob/v1.7.2/libfdt/fdt_check.c)，固定哈希见脚本。默认使用上游 pinned Nix shell；也可在具有匹配 Clang、Rust、bindgen、rust-src 的本地工具链环境中运行。此次新版 DT 与现有平板的实际 FDT 组合仍需硬件确认，不替换 M41。
+
+构建已经成功结束后，使用 `collect-shio-kernel.sh PREPARED_LINUX COMPLETED_OUTPUT NEW_PACKAGE_DIR` 收集真实 Image、DTB、与同一内核版本对应的模块和校验文件。该脚本会链接检查内建 Binder/EROFS/loop 与 M33 FDT 入口，并编译对应 Pogo relay 模块；需要同一 LLVM 工具链和 depmod。它只生成独立内核组件，不制作分区刷机镜像。
