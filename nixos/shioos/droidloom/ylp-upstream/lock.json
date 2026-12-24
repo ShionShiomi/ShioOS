@@ -1,0 +1,31 @@
+{
+  "repo": "https://github.com/ydog0654/honor-ylp-linux",
+  "commit": "a9e922f4a6a611a9a6dc91bd1eda04f821115592",
+  "linux_base": "87b69755cfd30f028f8f8822a7f1ea88036f7d88",
+  "patches": 78,
+  "source_digests": 471,
+  "flags": {
+    "YLP_WAYDROID": "1",
+    "YLP_FILESYSTEMS": "1"
+  },
+  "source_files_sha256": {
+    "kernel/upstream": "e0f468a691b4d7bf7148dbe61e08186f7bfcc6f5faa9d72458d66f210aff39d6",
+    "kernel/series": "c7b8c2a2e31314ed15ae10d94b43e619738edde7eefd3b3772808c659d590763",
+    "kernel/files.sha256": "08f453abb98100bc48dd0db8025442032645a6d6bfb6bf64d261edb649e3366f",
+    "kernel/preview.config": "8a429c0b4788d035ae1aa59160a3317365e38d59665d752efb5259aee14209e3",
+    "kernel/waydroid.config": "a389e4f88eecd41be9ff56f1da61ed74fa0252b864a970a75a6bf96cb9e0c63f",
+    "kernel/filesystems.config": "185a1a65a7d5c7d1a6f497190c13f9ddb623b8864a78228b120afc0227ba5cc4",
+    "tools/check-droidloom.sh": "62d7e5efb7dee151f905d6553f19a2bb584d1d93c49ff89535068a76ffcc4dd1",
+    "tools/build.sh": "6f65c9ce74fa06e529152630407a9121b2aaeca518941fa8235d5532807b65ac",
+    "tools/prepare.sh": "103ff165893408e8248c754d29667eac07a42eb4f3d492150acd295c4c127307",
+    "shell.nix": "c8e7dfc4b1579a8c5144355ab1a6b0d741bff9d2896cb8ccb67542f0aab8153f"
+  },
+  "droidloom": {
+    "commit": "d2ceea0fa630261c8dfeb95ca2d2813c90ba8593",
+    "runtime": "0.1.0-71",
+    "base": "0.1.0-49"
+  },
+  "owner_reported_on_device_droidloom_pass": true,
+  "independent_shioos_hardware_pass": false,
+  "shioos_new_kernel_built": false
+}

@@ -69,3 +69,7 @@ Kernel EROFS: https://github.com/torvalds/linux/blob/v7.4/fs/erofs/Kconfig
 Nix package/module adapted from Droidloom's GPL-3.0-or-later packaging; see
 UPSTREAM-LICENSE. This evidence uses the exact prior M28 root and signed
 upstream releases, not private Android user data or stock firmware.
+
+## 2026-12-24 18:43 更新
+
+同款荣耀平板的上游新增实际 Droidloom 适配，作者报告一次真机测试通过。新使用的 [上游固定配置和独立构建入口](ylp-upstream/) 取代 M40 早期猜测的内核候选片段；该上游版本尚未编译进 ShioOS，也未替换 M41。

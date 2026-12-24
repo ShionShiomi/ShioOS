@@ -2,6 +2,8 @@
 为 AI 汐设计的原生 Linux 系统实验：在 NixOS 上给她一个能观察、写入并运行应用的本地环境。荣耀平板 MagicPad3 Pro / YLP-W00 是长期移植目标。**这里的系统验证来自通用 ARM64 虚拟机，不是可刷入这台平板的 ROM。**
 
 ## 现在能用什么？
+- **M41，单系统安装候选**：实际板级 Linux 7.4、持久根盘入口及完整 Android sparse ext4 三件套已构建。未验证物理引导与刷写通路，不能把候选当成正式可安全刷入的 ROM。[安装候选的源码与边界](nixos/shioos/boot/m41/README.md)。
+- **Droidloom 安卓兼容**：M40 ARM64 NixOS 可选包与真实虚拟机 Binder/Android 原生命令已验证；更新的板级上游报告真机 Droidloom 测试通过。已同步[上游固定内核配置](nixos/shioos/droidloom/ylp-upstream/README.md)，尚未编译进 ShioOS。
 - **M28，修复 ARM64 固定 GNU 动作的子进程握手超时**：实际 Nix MCP 测试 sort/wc 共 10/10，创建、读回、监视器及拒绝越界/覆盖均通过，保持原权限和时限。[修复与证据](nixos/shioos/tests/m28/README.md)。原 M26 根盘不变；[新版完整 M28 根盘](nixos/shioos/tests/m28/stage2/README.md)已另行构建并从盘上入口通过 10/10。
 - **M26，AI 动作接口已进入 ARM64 根盘**：保留 M19 原代次并装入 M21，实际通用 ARM64 启动测试验证普通用户 MCP 握手、读取授权拒绝写入、创建文件及内容读回、监视器初始就绪。GNU sort 返回 `spawn_failed`，完整动作验收未通过；[构建与测试证据](nixos/shioos/tests/m26/README.md)。这是派生 stage-2 根盘，非平板启动镜像。
 - **M21，可选专用项目工作区**：汐可以在你明确授权的普通用户目录中读写资料、用真实 GNU 工具处理文件、启动和观察本会话的项目监视器。[安装和本地 MCP 配置](nixos/shioos/actions/WORKSPACE.md)；已单独合入 M26 派生根盘，原 M19 不变；不是整机 Root 或平板验证。
