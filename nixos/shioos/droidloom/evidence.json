@@ -1,0 +1,128 @@
+{
+  "upstream_commit": "d2ceea0fa630261c8dfeb95ca2d2813c90ba8593",
+  "runtime_release": "0.1.0-71",
+  "base_release": "0.1.0-49",
+  "arm64_signed_assets_verified": 3,
+  "signature_primary_fingerprint": "AE4108FA5E91E26BE0EE331E0F5B3AD16E023091",
+  "vm": {
+    "guest": "M28 ShioOS NixOS 27.05",
+    "arch": "aarch64",
+    "kernel": "6.12.122+deb13-arm64",
+    "kernel_is_generic_not_board": true,
+    "qemu": "10.0.13",
+    "booted_nixos_stage2": true,
+    "pid1": "systemd",
+    "virtualization": "qemu",
+    "no_nic": true,
+    "root_snapshot": true,
+    "base_root_sha256_after": "069413d0b681960bd24c0693eba78163970fe95f4ebc898fe52a6ebdfb631f17",
+    "upstream_doctor_exit": 0,
+    "upstream_doctor_checks": [
+      {
+        "id": "host.linux",
+        "status": "pass",
+        "blocking": true
+      },
+      {
+        "id": "cpu.architecture",
+        "status": "pass",
+        "blocking": true
+      },
+      {
+        "id": "cpu.features",
+        "status": "pass",
+        "blocking": true
+      },
+      {
+        "id": "kernel.namespaces",
+        "status": "pass",
+        "blocking": true
+      },
+      {
+        "id": "kernel.binderfs",
+        "status": "pass",
+        "blocking": true
+      },
+      {
+        "id": "kernel.cgroup_v2",
+        "status": "pass",
+        "blocking": true
+      },
+      {
+        "id": "kernel.cgroup_freezer",
+        "status": "pass",
+        "blocking": false
+      },
+      {
+        "id": "kernel.seccomp",
+        "status": "pass",
+        "blocking": true
+      },
+      {
+        "id": "kernel.network_isolation",
+        "status": "pass",
+        "blocking": true
+      },
+      {
+        "id": "graphics.render_node",
+        "status": "pass",
+        "blocking": true
+      },
+      {
+        "id": "graphics.buffer_sync",
+        "status": "pass",
+        "blocking": true
+      },
+      {
+        "id": "graphics.dmabuf_heaps",
+        "status": "warning",
+        "blocking": false
+      },
+      {
+        "id": "kernel.mount_filesystems",
+        "status": "pass",
+        "blocking": true
+      },
+      {
+        "id": "security.host_lsm",
+        "status": "pass",
+        "blocking": false
+      }
+    ],
+    "actual_gpu_selector": "unsupported virtio-pci; configuration not changed",
+    "binder_ioctl": {
+      "binder": 8,
+      "hwbinder": 8,
+      "vndbinder": 8
+    },
+    "system_vendor_mounted_readonly": true,
+    "runtime_apex_mounted_readonly": true,
+    "android_executable": "toybox 0.8.13-android",
+    "toybox_uid": 1000,
+    "toybox_exit": 0,
+    "android_framework_booted": false,
+    "android_app_window": false,
+    "poweroff": true
+  },
+  "nix_eval": {
+    "daemonWantedBy": [],
+    "defaultDisabled": true,
+    "enabled": true,
+    "mount": [
+      {
+        "options": "bind,ro",
+        "where": "/usr/lib/droidloom"
+      }
+    ],
+    "name": "droidloom-0.1.0-71",
+    "offMounts": 0,
+    "packageSourceCount": 2,
+    "packageSystem": "aarch64-linux",
+    "platforms": [
+      "aarch64-linux"
+    ],
+    "userServiceWantedBy": []
+  },
+  "kernel_fragment_compiled": false,
+  "real_tablet_test": false
+}

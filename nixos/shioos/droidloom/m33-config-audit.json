@@ -1,0 +1,46 @@
+{
+  "config_sha256": "05c3cd80a488b999c5c42104e3f1d014359f400f6b67619c2e3ad7a01c867ada",
+  "required_config_missing": [
+    "RUST",
+    "ANDROID_BINDER_IPC_RUST",
+    "BLK_DEV",
+    "BLK_DEV_LOOP",
+    "EROFS_FS",
+    "EROFS_FS_ZIP"
+  ],
+  "recommended_missing": [
+    "DMABUF_HEAPS",
+    "DMABUF_HEAPS_SYSTEM",
+    "PSI"
+  ],
+  "symbols": {
+    "CONFIG_RUST": "not-present",
+    "CONFIG_ANDROID_BINDER_IPC_RUST": "not-present",
+    "CONFIG_BLK_DEV": "n",
+    "CONFIG_BLK_DEV_LOOP": "not-present",
+    "CONFIG_EROFS_FS": "n",
+    "CONFIG_EROFS_FS_ZIP": "not-present",
+    "CONFIG_MEMCG": "y",
+    "CONFIG_BLK_CGROUP": "y",
+    "CONFIG_CGROUP_PIDS": "y",
+    "CONFIG_USER_NS": "y",
+    "CONFIG_PID_NS": "y",
+    "CONFIG_IPC_NS": "y",
+    "CONFIG_UTS_NS": "y",
+    "CONFIG_NET_NS": "y",
+    "CONFIG_SECCOMP_FILTER": "y",
+    "CONFIG_VETH": "y",
+    "CONFIG_NF_TABLES": "y",
+    "CONFIG_DMA_SHARED_BUFFER": "y",
+    "CONFIG_SYNC_FILE": "y",
+    "CONFIG_DRM_MSM": "y",
+    "CONFIG_EXT4_FS": "y",
+    "CONFIG_DMABUF_HEAPS": "n",
+    "CONFIG_DMABUF_HEAPS_SYSTEM": "not-present",
+    "CONFIG_PSI": "n",
+    "CONFIG_ANDROID_BINDER_DEVICES": "not-present",
+    "CONFIG_RUSTC_VERSION": "0",
+    "CONFIG_HAVE_RUST": "y"
+  },
+  "compile_time_config_only": true
+}
