@@ -1,0 +1,83 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: MIT
+# M41: permanent single-system root, only a pre-installed matching userdata fs.
+# Never formats, erases, repartitions, searches other labels or touches Android super.
+set -f
+B=/bin/busybox
+PATH=/bin; export PATH
+TOP=/nix/store/03g549wxqi07rd96r4xv4gy2qd2m342j-nixos-system-ylp-w00-27.05pre-git
+PKG=/nix/store/68g78bby5y2m9agwc2rvi3j5phmqkma1-shioctl-actions-0.2.0
+stop() { echo "SHIO_INSTALL_BOOT_STOP=$1"; while :; do "$B" sleep 3600; done; }
+need() { "$@" || stop "$1:$2"; }
+[ "$$" = 1 ] || exit 2
+need "$B" mount -t proc -o nosuid,nodev,noexec proc /proc
+need "$B" mount -t sysfs -o nosuid,nodev,noexec sysfs /sys
+need "$B" mount -t devtmpfs -o nosuid devtmpfs /dev
+# Refuse to write unless the bootloader preserved the installation cmdline.
+# Disable unrelated systemd GPT/fstab auto-mount paths.
+IFS=' ' read -r line </proc/cmdline || stop cmdline
+mode=0; fstab=0; gpt=0
+for word in $line; do
+  case "$word" in
+    shio.install=ylp-single-v1) mode=$((mode+1));;
+    fstab=no) fstab=$((fstab+1));;
+    systemd.gpt_auto=0) gpt=$((gpt+1));;
+    shio.*|fstab|fstab=*|rd.fstab|rd.fstab=*|systemd.gpt_auto*|rd.systemd.gpt_auto*|resume=*|mount.usr=*|systemd.mount-extra=*|rd.systemd.mount-extra=*|systemd.swap-extra=*|rd.systemd.swap-extra=*|systemd.run=*) stop conflicting-param;;
+  esac
+done
+[ "$mode:$fstab:$gpt" = 1:1:1 ] || stop cmdline-contract
+# Match the exact owner-observed physical partition, never a guessed /dev/sdXN.
+# sysfs PARTNAME and size are kernel-published GPT metadata.
+n=0
+while :; do
+  found=0; src=
+  for entry in /sys/class/block/*; do
+    [ -r "$entry/partition" ] && [ -r "$entry/uevent" ] || continue
+    "$B" grep -qx 'PARTNAME=userdata' "$entry/uevent" || continue
+    found=$((found+1))
+    name=${entry##*/}
+    case "$name" in ""|*[!a-zA-Z0-9_-]*) stop bad-device-name;; esac
+    [ "$("$B" cat "$entry/size")" = 947261440 ] || stop wrong-userdata-size
+    src=/dev/$name
+  done
+  [ "$found" -le 1 ] || stop ambiguous-userdata
+  if [ "$found" = 1 ] && [ -b "$src" ]; then break; fi
+  [ "$n" -lt 60 ] || stop no-userdata
+  "$B" sleep 1; n=$((n+1))
+done
+[ ! -L "$src" ] || stop indirect-device
+[ "$("$B" blockdev --getsize64 "$src")" = 484997857280 ] || stop wrong-userdata-size
+[ "$("$B" blockdev --getro "$src")" = 0 ] || stop read-only-device
+# Check raw filesystem identity before even mounting it. The full partition
+# may be larger than the initial image and changes on every successful boot.
+u=$("$B" dd if="$src" bs=1 skip=1128 count=16 2>/dev/null | "$B" od -An -v -tx1 | "$B" tr -d ' \n')
+[ "$u" = 44444444444444448888888888888888 ] || stop wrong-fs-uuid
+magic=$("$B" dd if="$src" bs=1 skip=1080 count=2 2>/dev/null | "$B" od -An -v -tx1 | "$B" tr -d ' \n')
+[ "$magic" = 53ef ] || stop wrong-fs-magic
+need "$B" mount -t ext4 -o ro,noload,nodev,nosuid "$src" /newroot
+check() { [ ! -L "$1" ] && [ -f "$1" ] && [ "$("$B" sha256sum "$1" | "$B" cut -d' ' -f1)" = "$2" ] || stop wrong-generation; }
+check "/newroot$TOP/init" fef51411cbafd8256be6cc0cd4e759c90755627653bd7a324bad4c09167d3366
+check "/newroot$PKG/libexec/shio-actions/processes.py" 03c9b3899a445d4a3b500b57a552c0fa59d9cab3a8e23dae6ab2b5f106f39f2c
+for fs in dev sys proc run; do
+  [ -d "/newroot/$fs" ] && [ ! -L "/newroot/$fs" ] || stop invalid-mountpoint
+done
+need "$B" umount /newroot
+# Only after recognizing the installed ShioOS root, allow persistent writes.
+need "$B" mount -t ext4 -o rw "$src" /newroot
+check "/newroot$TOP/init" fef51411cbafd8256be6cc0cd4e759c90755627653bd7a324bad4c09167d3366
+# Keep system API mounts in RAM and do not auto-grow/repartition yet.
+need "$B" mount -t tmpfs -o size=256m,mode=0755,nosuid,nodev tmpfs /run
+need "$B" mkdir -p /run/keys /dev/shm /dev/pts
+for pair in fd:/proc/self/fd stdin:/proc/self/fd/0 stdout:/proc/self/fd/1 stderr:/proc/self/fd/2; do
+  path=/dev/${pair%%:*}; target=${pair#*:}
+  if [ -L "$path" ]; then [ "$("$B" readlink "$path")" = "$target" ] || stop bad-dev-link
+  else need "$B" ln -s "$target" "$path"; fi
+done
+need "$B" mount -t tmpfs -o mode=1777,nosuid,nodev tmpfs /dev/shm
+need "$B" mount -t devpts -o mode=0620,ptmxmode=0666,gid=3,nosuid,noexec devpts /dev/pts
+need "$B" mount -t ramfs -o mode=0750,nosuid,nodev ramfs /run/keys
+for fs in dev sys proc run; do
+  need "$B" mount -o move "/$fs" "/newroot/$fs"
+done
+echo SHIO_SINGLE_SYSTEM=exec-NixOS
+exec "$B" switch_root /newroot "$TOP/init"

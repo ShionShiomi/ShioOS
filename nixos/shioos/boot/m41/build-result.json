@@ -1,0 +1,51 @@
+{
+  "device": "HONOR YLP-W00",
+  "slot_observed": "b",
+  "root_partition": "userdata",
+  "root_partition_observed_bytes": 484997857280,
+  "root": {
+    "expanded_bytes": 2677014528,
+    "expanded_sha256": "069413d0b681960bd24c0693eba78163970fe95f4ebc898fe52a6ebdfb631f17",
+    "crc32": "7152dd90",
+    "chunks": 174,
+    "sparse_bytes": 1948682516,
+    "sha256": "6ca1d04840d639b87da0416b1b9ca99d5fa2fe6429cfc5ee4bcc8766471b1d52",
+    "within_single_usb_download": false
+  },
+  "initial_fs_bytes": 2677014528,
+  "source_kernel_sha256": "b5a03127d25e5d9c60dad0155072123d75ad4a9d34e5183f81fe7dbd5dc2288e",
+  "boot_cmdline": "shio.install=ylp-single-v1 fstab=no systemd.gpt_auto=0",
+  "ramdisk_members": [
+    "bin",
+    "dev",
+    "proc",
+    "sys",
+    "run",
+    "newroot",
+    "dev/console",
+    "dev/null",
+    "bin/busybox",
+    "init"
+  ],
+  "boot": {
+    "bytes": 24547328,
+    "sha256": "761cec6b1361ea79b6c93fc1c91a88f7f4ce44529ad2bd6c009178460a169266"
+  },
+  "init_boot": {
+    "bytes": 1167360,
+    "sha256": "633fc4b16649b02df329d9ce256cb39865f6c61dfd7c894b02760baa4eb29bec"
+  },
+  "unchanged_partitions": [
+    "vendor_boot",
+    "dtbo",
+    "super",
+    "metadata",
+    "recovery",
+    "vbmeta",
+    "bootloader/firmware"
+  ],
+  "physical_boot_verified": false,
+  "flash_transport_verified": false,
+  "device_written": false,
+  "no_signature_or_security_policy_changes": true
+}
