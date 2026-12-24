@@ -2,6 +2,7 @@
 为 AI 汐设计的原生 Linux 系统实验：在 NixOS 上给她一个能观察、写入并运行应用的本地环境。荣耀平板 MagicPad3 Pro / YLP-W00 是长期移植目标。**这里的系统验证来自通用 ARM64 虚拟机，不是可刷入这台平板的 ROM。**
 
 ## 现在能用什么？
+- **M43，Droidloom 独立系统代次**：实际构建全新原生 ARM64 NixOS 代次与 32 GiB ext4，包含 M42 新内核/67 个匹配模块、Denial、AI、Droidloom 原版 Android 镜像；632 路径闭包及镜像内容验证通过，26.1 GiB 非保留空闲。尚未真机引导或启动 Android Framework，不替换 M41。[独立构建源码与证据](nixos/shioos/droidloom/staged/README.md)
 - **M41，单系统安装候选**：实际板级 Linux 7.4、持久根盘入口及完整 Android sparse ext4 三件套已构建。未验证物理引导与刷写通路，不能把候选当成正式可安全刷入的 ROM。[安装候选的源码与边界](nixos/shioos/boot/m41/README.md)。
 - **Droidloom 安卓兼容**：M40 ARM64 NixOS 可选包与真实虚拟机 Binder/Android 原生命令已验证；更新的板级上游报告真机 Droidloom 测试通过。已同步[上游固定内核配置](nixos/shioos/droidloom/ylp-upstream/README.md)，M42 的 ARM64 离线 Nix 软件包已真实构建，10 个 ELF 及动态依赖核验通过；尚未验收实机 Android Framework。
 - **M28，修复 ARM64 固定 GNU 动作的子进程握手超时**：实际 Nix MCP 测试 sort/wc 共 10/10，创建、读回、监视器及拒绝越界/覆盖均通过，保持原权限和时限。[修复与证据](nixos/shioos/tests/m28/README.md)。原 M26 根盘不变；[新版完整 M28 根盘](nixos/shioos/tests/m28/stage2/README.md)已另行构建并从盘上入口通过 10/10。

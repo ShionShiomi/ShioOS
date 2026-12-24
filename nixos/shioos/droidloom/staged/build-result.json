@@ -1,0 +1,73 @@
+{
+  "android_framework_or_apk_run": false,
+  "boot": {
+    "bound_stage1_sha256": "afb9f633679700686e03b4f15b5d6208d714cbb3424e2999fc1c267927278022",
+    "busybox_sha256": "e6ffae483ab4821ddc780ed4a4704878c34e2039ba16e63c7de2edb5d04fbde5",
+    "cmdline": "shio.install=ylp-droidloom-v2 fstab=no systemd.gpt_auto=0",
+    "components": {
+      "M43-boot-v4-NOT-FOR-FLASH.bin": {
+        "bytes": 29593600,
+        "sha256": "07a0e9ac91a12498b4b2be0ad6b01a28965eb4e083de991f0edb46801f12861c"
+      },
+      "M43-init-boot-v4-NOT-FOR-FLASH.bin": {
+        "bytes": 983040,
+        "sha256": "12daad7491c3757ca089dcc16b063a822aba06e6ed1b7b3929c44c85c8f4055a"
+      }
+    },
+    "device_written": false,
+    "flash_verified": false,
+    "members": [
+      "bin",
+      "dev",
+      "proc",
+      "sys",
+      "run",
+      "newroot",
+      "dev/console",
+      "dev/null",
+      "bin/busybox",
+      "init"
+    ],
+    "physical_boot_verified": false
+  },
+  "droidloom_services_auto_start": false,
+  "flash_transport_verified": false,
+  "generation": "/nix/store/zcf5fr0xdjc507y3br162icyk059h15l-nixos-system-ylp-w00-27.05pre-git",
+  "generation_init_sha256": "a56a996d310333245d2421676f26e780d03b24765ed86927da9083706fe6661d",
+  "login_credentials_provisioned": false,
+  "m28_original_nar_verified_count": 501,
+  "m41_unchanged": true,
+  "m42_new_paths": 92,
+  "m42_reused_paths": 145,
+  "m42_runtime_closure_paths": 237,
+  "matched_kernel_modules": 67,
+  "native_build_arch": "aarch64-linux",
+  "native_build_isolated_no_network": true,
+  "native_closure_paths": 632,
+  "native_generated_store_paths_exported": 46,
+  "physical_boot_verified": false,
+  "readback_sha256": {
+    "Image": "54b6a336650c3b2638dca55dff90e866825144c6e1a5b4d7cd047889543e096e",
+    "droidloomctl": "548af83dd1cae7abe2efffae1e3a92da4593fd7120af94bfaeac3a963cba5826",
+    "product.img": "376a439a8ce38d74f0f5993ce679f2cc13059d91f10270abe6da8f6ff7fe7513",
+    "system.img": "7f55209f19dcad75f68e86322484b6c63a389d2b9e6a911ecec4515113644327",
+    "system_ext.img": "ae33e66aea99f1381810c640a63d0e6dfc6015d6dad67c736351210ff68beb20",
+    "vendor.raw.img": "11d47d6741a1aa5d2a3955b65f4749f6218a016f8c20cb8793d791976aa74bb4"
+  },
+  "registry_exact_closure_and_internal_references": true,
+  "root": {
+    "archive": {
+      "bytes": 1623946235,
+      "decompressed_sha256_matches": true,
+      "name": "ShioOS-M43-Droidloom-staged-root-NOT-FOR-FLASH.ext4.zst",
+      "sha256": "e12fc478fd9631a20c856e364d809ff1e7742466cc28f537290e9f10df4a7c3d"
+    },
+    "bytes": 34359738368,
+    "e2fsck_read_only_pass": true,
+    "free_nonreserved_bytes": 28053667840,
+    "label": "YLP-ROOTFS",
+    "sha256": "d96bc01060b4df330ae56e0ea52d55556be00e5659b04cb0cf23bf7c62f1a356",
+    "uuid": "44444444-4444-4444-8888-888888888843"
+  },
+  "status": "native_generation_and_offline_root_built_not_for_flash"
+}
