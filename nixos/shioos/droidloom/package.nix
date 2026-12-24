@@ -49,6 +49,10 @@ stdenv.mkDerivation {
     libgcc
     libxkbcommon
     pipewire
+    # ARM64 wayland, devices and GPU server link this directly; it must
+    # be searched by autoPatchelf, not only appended to runtime RPATH.
+    wayland
+    vulkan-loader
   ];
   # Opened while running.
   runtimeDependencies = [

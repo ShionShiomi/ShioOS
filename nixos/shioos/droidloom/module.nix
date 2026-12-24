@@ -6,6 +6,8 @@ let
 in {
   options.programs.shioDroidloom = {
     enable = lib.mkEnableOption "Experimental ARM64 Droidloom Android compatibility";
+    prepareYlpStorage = lib.mkEnableOption
+      "grow the existing single-system YLP-W00 userdata ext4 on first boot for Droidloom";
     package = lib.mkOption {
       type = lib.types.package;
       default = pkgs.callPackage ./package.nix {};
@@ -48,6 +50,21 @@ in {
     systemd.services.droidloomd = {
       path = [ "/run/current-system/sw" ];
       restartIfChanged = false;
+    };
+    # Separate opt-in: the M41 initial root image is only ~2.49 GiB.
+    # This service refuses any root other than the exact YLP single-system ext4.
+    systemd.services.shio-ylp-grow-root = lib.mkIf cfg.prepareYlpStorage {
+      description = "Grow the dedicated ShioOS root filesystem for Android apps";
+      wantedBy = [ "multi-user.target" ];
+      requiredBy = [ "droidloomd.service" ];
+      before = [ "droidloomd.service" ];
+      after = [ "local-fs.target" ];
+      path = [ pkgs.coreutils pkgs.gnugrep pkgs.util-linux pkgs.e2fsprogs ];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        ExecStart = pkgs.writeShellScript "shio-ylp-grow-root" (builtins.readFile ./grow-ylp-root.sh);
+      };
     };
   };
 }
