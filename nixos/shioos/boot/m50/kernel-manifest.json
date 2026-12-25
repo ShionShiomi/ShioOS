@@ -1,0 +1,203 @@
+{
+  "base_root_sha256": "069413d0b681960bd24c0693eba78163970fe95f4ebc898fe52a6ebdfb631f17",
+  "dtb_sha256": "a8dd3f09a629b3fbb2d38956f3e96af76399f9d21ac105c467095c6fb65ed8fe",
+  "image_sha256": "2f2b94f24f5fce5e2255bc6519d831c4ee850299b3c27f91c75a8595fee5d6ca",
+  "kernel_release": "7.4.0-ylp-preview",
+  "modules": {
+    "lib/modules/7.4.0-ylp-preview/kernel/crypto/aead.ko": {
+      "bytes": 12512,
+      "sha256": "57d02afcfad7d93f444eb9224690ae6f2ee8d44bd83a6afbadc1b1867c23f17f"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/crypto/aes.ko": {
+      "bytes": 13680,
+      "sha256": "967d4ba1f8899367b0397f78b41030d96a6a7592155c731335934c75fd3b1634"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/crypto/ccm.ko": {
+      "bytes": 19016,
+      "sha256": "2a842c6df4b660c0d9d4757f35a39cf665608bcd495b34d10d2e8c320eaf7803"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/crypto/crypto_skcipher.ko": {
+      "bytes": 32912,
+      "sha256": "fd6fe2e539a229e103152b1c8985e6380834ff75d7c9f3c0a2721cf2da5fa7bf"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/crypto/ctr.ko": {
+      "bytes": 9536,
+      "sha256": "0cf59c42df66ed023655664fea5b4d914a7f6354b49be4508b4c52d573b2cd94"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/crypto/ecb.ko": {
+      "bytes": 7632,
+      "sha256": "0aa3e0e815713c6a4688912f802b71b652f4a0f2b81198849c1adfe9e599650d"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/crypto/ecc.ko": {
+      "bytes": 37640,
+      "sha256": "e6f94a52762e0d77404440956cc5823733acd02ac7a79d688e9e6133dd2b529a"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/crypto/ecdh_generic.ko": {
+      "bytes": 10616,
+      "sha256": "6cd55704915110c23e5f02a3426db6cad9e19a3229670d3dcb7b2eb1734ccff4"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/crypto/gcm.ko": {
+      "bytes": 19200,
+      "sha256": "8bab58a8347c67e9043f2907feb53bdf89ece874824985b863fe4a4bf54043bf"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/crypto/kpp.ko": {
+      "bytes": 7576,
+      "sha256": "47c61f3b21152cdcb1b80725979bea79f61e66b63410168ef8d13a2b054a8e55"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/crypto/sha256.ko": {
+      "bytes": 14016,
+      "sha256": "07bc6ebce90f15f5d9501b32f7bc6a876be856d585f02348758c7170627dae62"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/bluetooth/btqca.ko": {
+      "bytes": 32296,
+      "sha256": "534dd1b96c1e9972ea5093b4250f225f24182e8877c7b742a1aaf6b6d6929e7f"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/bluetooth/hci_uart.ko": {
+      "bytes": 98696,
+      "sha256": "d03e6414c8acbd2452220732551a9c3d4f56a2a384dec52b29e6f37fd9dfe9dd"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/bus/mhi/host/mhi.ko": {
+      "bytes": 94376,
+      "sha256": "c6fbbc6f9e772403229ffcd4981e0ab59387fe3e22b341f3bdea05b06db88732"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/hid/hid-multitouch.ko": {
+      "bytes": 40904,
+      "sha256": "9dbf2c77f3f4d406eb99c9909e273d74635c30a970f73a6dae608450eb3a8205"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/hid/uhid.ko": {
+      "bytes": 16152,
+      "sha256": "7bbe53213500e6df2a008b1a4f05bbb55bf3d11cbdaabdf65800fb54d15486fd"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/iio/accel/ylp-qsh/ylp_qsh.ko": {
+      "bytes": 25312,
+      "sha256": "2a79d513dec55794eaad922287eda629bf795e9bbbdd67e73dbed60a4639a2f4"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/input/touchscreen/ylp-t174/ylp_t174.ko": {
+      "bytes": 40136,
+      "sha256": "8c380722ed1c7bd06673a07e5f7f05b8035d15b2a5178fd8f638b1fecdadc5d3"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/misc/fastrpc.ko": {
+      "bytes": 50464,
+      "sha256": "57370210a4b08b824e0bf69c42bb18ea0d882d381fbff5b5f26436fc77bb048d"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/net/wireless/ath/ath12k/ath12k.ko": {
+      "bytes": 655672,
+      "sha256": "b405a3d3459fbf348e2ca9d8ba0b09d21f60d9ee3bc8c6667bcb746332433405"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/net/wireless/ath/ath12k/wifi7/ath12k_wifi7.ko": {
+      "bytes": 126968,
+      "sha256": "1c13fe2d6a247e8de5091345c4504e16011483aac09260406fe6d0a3cf32bcd8"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.ko": {
+      "bytes": 8864,
+      "sha256": "1e7bb5f8424b94be21b7359b79742c66596ca69bcded1ba86e24dd7edf67de08"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/phy/qualcomm/phy-qcom-qmp-pcie.ko": {
+      "bytes": 290664,
+      "sha256": "e8542e700be494a5d3c4ca591368c9ecff7173697629918325a558e9c87ba89f"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/pinctrl/qcom/pinctrl-spmi-gpio.ko": {
+      "bytes": 49208,
+      "sha256": "bf4b558448c1803f23976e153d37ad35bd3c4e7f110793ef6bbd58aa4fe2db28"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/pinctrl/qcom/pinctrl-spmi-mpp.ko": {
+      "bytes": 25168,
+      "sha256": "438e5004dd8c40c0253d352b8f3d7e37193e625b224384fba1a27a6bd31211cf"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/power/sequencing/pwrseq-qcom-wcn.ko": {
+      "bytes": 21752,
+      "sha256": "6f7e302c2d7239aa43bd08e1fca96611051b212c29fe8c8643f3020ac3256f45"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/power/sequencing/pwrseq-ylp-wcn7861.ko": {
+      "bytes": 16248,
+      "sha256": "0abe261beae1c47b9e556b8348a093238f1ddb54ff5675b96bd4eb9a06a7ea79"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/spi/spi-geni-qcom.ko": {
+      "bytes": 33392,
+      "sha256": "0f6e16cf3a1baa0ad3309cbffadd36f4af1045871359899a55d198318a0fc640"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/drivers/tty/serial/qcom_geni_serial.ko": {
+      "bytes": 50816,
+      "sha256": "3a866984f1455696fb4850b7ff1fd2a95f6e0b2407a949ac1e76e269c6a5333a"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/lib/crypto/libarc4.ko": {
+      "bytes": 4064,
+      "sha256": "4cc6dc56be87296aed6296bc465e7f346b5a4b51e7978648ed776cfc6ea7cb2e"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/net/bluetooth/bluetooth.ko": {
+      "bytes": 851784,
+      "sha256": "afb4686e029cc52bbce4bd02874c7106d50ddcca7b99139f7628a5fb781326ec"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/net/mac80211/mac80211.ko": {
+      "bytes": 810176,
+      "sha256": "72a8f6b720e2c35ac9e7888627c6bce75943ebaa97ce6037ab5cb8b80a21b91e"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/net/qrtr/qrtr-mhi.ko": {
+      "bytes": 12112,
+      "sha256": "4bb6e56e9d08d7a60fae3f4c18fad3e5b8f2cb32e70dab20dbe12422957a0a39"
+    },
+    "lib/modules/7.4.0-ylp-preview/kernel/net/wireless/cfg80211.ko": {
+      "bytes": 595648,
+      "sha256": "45acc6bcfa8cce80c3792b2b819e184e15381e052d12e42e2d5f8a3308c401cc"
+    },
+    "lib/modules/7.4.0-ylp-preview/modules.alias": {
+      "bytes": 25212,
+      "sha256": "fe4ced47ee2c9ba299a3d296a8ca02534052bd75c43ecec380685c418d9440e2"
+    },
+    "lib/modules/7.4.0-ylp-preview/modules.alias.bin": {
+      "bytes": 26826,
+      "sha256": "053e917c472dba81d9d1767c2e8b030986494cd854533a2d68f27c1f43e3b216"
+    },
+    "lib/modules/7.4.0-ylp-preview/modules.builtin": {
+      "bytes": 11105,
+      "sha256": "0d2634104383e20f7e03b3fd1fe74f741349b76adf59e4814f26ee0200d0c1a1"
+    },
+    "lib/modules/7.4.0-ylp-preview/modules.builtin.alias.bin": {
+      "bytes": 60322,
+      "sha256": "499467f364e15e1df93bf8b943b4b69c2975433f67c8bd69790818a9179f1fad"
+    },
+    "lib/modules/7.4.0-ylp-preview/modules.builtin.bin": {
+      "bytes": 12303,
+      "sha256": "7bf4c983daa2b6accbf4d535d4eae15be08231cc7c1a90656cef2264735d7811"
+    },
+    "lib/modules/7.4.0-ylp-preview/modules.builtin.modinfo": {
+      "bytes": 132130,
+      "sha256": "a4b32b9b3aaacca5338abd7c327703f5ecbad51a0cd639a676a684f74f9b7190"
+    },
+    "lib/modules/7.4.0-ylp-preview/modules.dep": {
+      "bytes": 2371,
+      "sha256": "5fff05cec7c2d9fe0177c70f6691efd19e3d01fa89270eddc7bef000bda5dfca"
+    },
+    "lib/modules/7.4.0-ylp-preview/modules.dep.bin": {
+      "bytes": 3615,
+      "sha256": "a346e26a7eb467156b9169e33f9d4bc0678551546ad93c3515add3afd9249f7e"
+    },
+    "lib/modules/7.4.0-ylp-preview/modules.devname": {
+      "bytes": 70,
+      "sha256": "d44eb9c0d5d2a0d5d0fa19b221e7ea0a9eb99e89861381e440b855f3c1534ddd"
+    },
+    "lib/modules/7.4.0-ylp-preview/modules.order": {
+      "bytes": 1202,
+      "sha256": "00ced1215d300f0950a316d70f2a1d140ab006ddb05be1582efb6ec71c64a02a"
+    },
+    "lib/modules/7.4.0-ylp-preview/modules.softdep": {
+      "bytes": 55,
+      "sha256": "ac2de753255c506934be29e69261f1485f51ee9cf9c2bf467bcc0c4cf95f8713"
+    },
+    "lib/modules/7.4.0-ylp-preview/modules.symbols": {
+      "bytes": 30534,
+      "sha256": "5528aaff2ef54e31a466515cbc1f8665b0ed2ff7847b5e4fb63a9e2e229146a9"
+    },
+    "lib/modules/7.4.0-ylp-preview/modules.symbols.bin": {
+      "bytes": 35431,
+      "sha256": "8d1af2f8b95974209c9e591611a05ca4b5e05ec2a53206a823545357c00cd4a0"
+    },
+    "lib/modules/7.4.0-ylp-preview/modules.weakdep": {
+      "bytes": 55,
+      "sha256": "a1fffe1059d8150b5d402b3f284f507025a8d4b5881810cb17b3fda8b8ab9304"
+    }
+  },
+  "private_firmware_included": false,
+  "public_upstream": "d66189d61f3025127b9cd5477b6e8d60dcfbd093",
+  "schema": "shioos-m50-kernel-root"
+}

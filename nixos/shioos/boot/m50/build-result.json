@@ -1,0 +1,73 @@
+{
+  "device": "HONOR YLP-W00 VB",
+  "device_written": false,
+  "droidloom_included": false,
+  "files": {
+    "BUSYBOX-COPYRIGHT": {
+      "bytes": 1110,
+      "sha256": "336d995e819d3a7a3fdbf3f5041c07094f75ee849acb3bb742b7503d45786329"
+    },
+    "boot.img": {
+      "bytes": 100663296,
+      "sha256": "fec3adf1a36f9f8d78d7c6a57ab8c788125d44897234a62d818063866fcf1991"
+    },
+    "kernel-manifest.json": {
+      "bytes": 9148,
+      "sha256": "29cd953f0251ba8f039089e1f70f53f7cf5a20cde84bb62a2ebe022b211065d1"
+    },
+    "kernel.config": {
+      "bytes": 188293,
+      "sha256": "57fb74830994e5e4a30c5add0b9a034641d514ce5e44a8248657f263dd9ed220"
+    },
+    "recovery-manifest.json": {
+      "bytes": 1089,
+      "sha256": "ec67fb82f9b6dc4898c070274d6ded9fa43093984fbcd9f89818cc3d829d6661"
+    },
+    "recovery_a.img": {
+      "bytes": 67108864,
+      "sha256": "c1258ebac54b38200eca985bb2ca8a7aeebd1374fdf74ff144686b692f33ee03"
+    },
+    "upstream-kernel-files.sha256": {
+      "bytes": 49002,
+      "sha256": "f0b0d6be3ca723c8fd33d41e023ec97b593631f17527c0cc7cb35304ac3443b1"
+    },
+    "userdata-manifest.json": {
+      "bytes": 313,
+      "sha256": "7eaac035353387aaab81e5e64952867c82a274e8f087015f9f0447a8955b3028"
+    },
+    "userdata.img": {
+      "bytes": 1953466640,
+      "sha256": "3a7af7db56fd0b5babc326e62ba385b1285db34bce3384742555f3cffa4f2e0e"
+    }
+  },
+  "layout": {
+    "boot.img": "boot_a",
+    "recovery_a.img": "recovery_a",
+    "userdata.img": "userdata"
+  },
+  "milestone": "M50",
+  "offline_checks": [
+    "embedded config",
+    "kernel header extent",
+    "matching modules",
+    "root ext4 e2fsck and file readback",
+    "stage1 CPIO readback",
+    "recovery ext4 e2fsck and four file readback",
+    "boot selection binds all recovery files",
+    "18 gate cases",
+    "12 FDT parser cases",
+    "AOSP sparse decoded CRC and SHA"
+  ],
+  "physical_boot_verified": false,
+  "private_dev19_loader": false,
+  "private_firmware_included": false,
+  "source_verification": {
+    "FDT_composition_owner": "U-Boot",
+    "compiler": "aarch64-linux-gnu-gcc 14.2.0",
+    "kernel_modules": 34,
+    "kernel_patches": 81,
+    "source_digests": 477,
+    "toolchain": "GNU binutils 2.44"
+  },
+  "upstream": "d66189d61f3025127b9cd5477b6e8d60dcfbd093"
+}
